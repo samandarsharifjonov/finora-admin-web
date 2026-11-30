@@ -1,3 +1,5 @@
+import { recordApiLog, safeParseRequestBody } from './devMonitor'
+
 export const DEFAULT_API_URL = import.meta.env.VITE_API_URL || 'https://api-production-9127.up.railway.app/api/v1'
 
 export function getBaseApiUrl(): string {
@@ -84,12 +86,53 @@ export async function apiRequest<T = any>(endpoint: string, options: RequestOpti
     headers['Content-Type'] = 'application/json'
   }
 
-  const response = await fetch(url, {
-    ...options,
-    headers,
-  })
+  const method = (options.method || 'GET').toUpperCase()
+  const parsedReqBody = safeParseRequestBody(options.body)
+  const startedAt = typeof performance !== 'undefined' ? performance.now() : Date.now()
+
+  let response: Response
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers,
+    })
+  } catch (networkErr: any) {
+    const durationMs = Math.max(
+      1,
+      Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - startedAt)
+    )
+    recordApiLog({
+      method,
+      endpoint,
+      url,
+      status: null,
+      ok: false,
+      durationMs,
+      requestBody: parsedReqBody,
+      errorMessage: networkErr?.message || 'Tarmoq xatoligi (Network Error)',
+      isRetry: options._isRetry,
+    })
+    throw networkErr
+  }
 
   const resJson = await response.json().catch(() => null)
+  const durationMs = Math.max(
+    1,
+    Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - startedAt)
+  )
+
+  recordApiLog({
+    method,
+    endpoint,
+    url,
+    status: response.status,
+    ok: response.ok,
+    durationMs,
+    requestBody: parsedReqBody,
+    responseBody: resJson,
+    errorMessage: !response.ok ? resJson?.error || resJson?.message || `HTTP ${response.status}` : undefined,
+    isRetry: options._isRetry,
+  })
 
   // 401 Unauthorized handling (with silent refresh)
   if (response.status === 401) {

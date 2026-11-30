@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { apiRequest, getToken, removeToken, setToken, setRefreshToken, removeRefreshToken } from '../lib/api'
+import { resetDevMonitor } from '../lib/devMonitor'
 import type { User } from '../types'
 
 interface AuthContextType {
@@ -117,6 +118,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     removeToken()
     removeRefreshToken()
+    resetDevMonitor()
     try {
       sessionStorage.removeItem('finora_screen_locked')
       localStorage.removeItem('finora_screen_locked')

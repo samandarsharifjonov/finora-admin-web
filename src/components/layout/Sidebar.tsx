@@ -12,6 +12,7 @@ import {
   FileText,
   Smartphone,
   ScrollText,
+  Terminal,
   X,
   LogOut,
   PanelLeftClose,
@@ -130,6 +131,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 to: '/audit-logs',
                 label: 'Adminlar harakati',
                 icon: ScrollText,
+              },
+              {
+                to: '/developer',
+                label: 'Dasturchi rejimi',
+                icon: Terminal,
               },
             ]
           : []),

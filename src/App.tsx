@@ -20,6 +20,7 @@ import { ProtectedUsersPage } from './pages/ProtectedUsersPage'
 import { ReceiptsPage } from './pages/ReceiptsPage'
 import { AppUpdatePage } from './pages/AppUpdatePage'
 import { AuditLogsPage } from './pages/AuditLogsPage'
+import { DeveloperPage } from './pages/DeveloperPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 // Normalize router basename so trailing slash does not break route matching on GitHub Pages
@@ -156,6 +157,14 @@ export function App() {
                 element={
                   <PermissionGuard superAdminOnly>
                     <AuditLogsPage />
+                  </PermissionGuard>
+                }
+              />
+              <Route
+                path="developer"
+                element={
+                  <PermissionGuard superAdminOnly>
+                    <DeveloperPage />
                   </PermissionGuard>
                 }
               />
