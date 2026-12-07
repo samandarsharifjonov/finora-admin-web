@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { getBaseApiUrl, getToken } from '../lib/api'
-import { recordWsEvent, updateWsMonitorState } from '../lib/devMonitor'
 import type { SupportMessage } from '../types/support'
 
 export type SocketStatus = 'connecting' | 'connected' | 'disconnected' | 'error'
@@ -74,7 +73,6 @@ export function useSupportSocket({
   const pingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const reconnectAttemptsRef = useRef(0)
   const activeChatUserIdRef = useRef<number | null>(null)
-  const pingSentAtMsRef = useRef<number | null>(null)
   const isUnmountingRef = useRef(false)
 
   // Callback ref'lar orqali har safar qayta ulanishning oldini olamiz
@@ -103,11 +101,6 @@ export function useSupportSocket({
     const token = getToken()
     if (!token) {
       setStatus('disconnected')
-      updateWsMonitorState({
-        status: 'closed',
-        url: null,
-        lastError: 'Auth token topilmadi',
-      })
       return
     }
 
@@ -123,38 +116,18 @@ export function useSupportSocket({
       }
 
       setStatus('connecting')
-      updateWsMonitorState({
-        status: reconnectAttemptsRef.current > 0 ? 'reconnecting' : 'connecting',
-        url: wsUrl,
-        lastError: null,
-      })
-      recordWsEvent('system', 'connecting', { url: `${wsProto}://${cleanHost}/support/ws` })
-
       const ws = new WebSocket(wsUrl)
       socketRef.current = ws
 
       const emitPing = () => {
         if (ws.readyState === WebSocket.OPEN) {
-          const nowIso = new Date().toISOString()
-          pingSentAtMsRef.current = typeof performance !== 'undefined' ? performance.now() : Date.now()
-          const payload = { event: 'ping', type: 'ping' }
-          ws.send(JSON.stringify(payload))
-          updateWsMonitorState({ lastPingAt: nowIso })
-          recordWsEvent('out', 'ping', payload)
+          ws.send(JSON.stringify({ event: 'ping', type: 'ping' }))
         }
       }
 
       ws.onopen = () => {
         setStatus('connected')
         reconnectAttemptsRef.current = 0
-        const nowIso = new Date().toISOString()
-        updateWsMonitorState({
-          status: 'connected',
-          connectedAt: nowIso,
-          reconnectAttempts: 0,
-          lastError: null,
-        })
-        recordWsEvent('system', 'connected', { url: `${wsProto}://${cleanHost}/support/ws` })
 
         // Agar foydalanuvchi faol chatda bo'lsa, qayta tiklash
         if (activeChatUserIdRef.current) {
@@ -164,7 +137,7 @@ export function useSupportSocket({
           })
         }
 
-        // Darhol dastlabki ping yuborish (latency ni aniqlash uchun)
+        // Darhol dastlabki ping yuborish
         emitPing()
 
         // 25 soniyali Heartbeat Ping
@@ -177,24 +150,7 @@ export function useSupportSocket({
           const data = JSON.parse(event.data)
           const eventType = data.event || data.type || 'message'
 
-          if (eventType === 'pong') {
-            const nowIso = new Date().toISOString()
-            const latency =
-              pingSentAtMsRef.current !== null
-                ? Math.max(
-                    1,
-                    Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - pingSentAtMsRef.current)
-                  )
-                : null
-            updateWsMonitorState({
-              lastPongAt: nowIso,
-              ...(latency !== null ? { latencyMs: latency } : {}),
-            })
-            recordWsEvent('in', 'pong', latency !== null ? { latency_ms: latency } : data)
-            return
-          }
-
-          recordWsEvent('in', eventType, data)
+          if (eventType === 'pong') return
 
           if (eventType === 'new_message') {
             const rawMsg = data.message || data.message_obj || data
@@ -254,70 +210,37 @@ export function useSupportSocket({
 
       ws.onerror = () => {
         setStatus('error')
-        updateWsMonitorState({
-          status: 'error',
-          lastError: 'WebSocket ulanishida xatolik yuz berdi',
-        })
-        recordWsEvent('system', 'error', { message: 'WebSocket ulanish xatosi' })
       }
 
-      ws.onclose = (closeEvent) => {
+      ws.onclose = () => {
         setStatus('disconnected')
         if (pingIntervalRef.current) {
           clearInterval(pingIntervalRef.current)
           pingIntervalRef.current = null
         }
 
-        if (isUnmountingRef.current) {
-          updateWsMonitorState({ status: 'closed' })
-          recordWsEvent('system', 'closed', { code: closeEvent.code, reason: closeEvent.reason || 'Unmounted' })
-          return
-        }
+        if (isUnmountingRef.current) return
 
         // Qayta ulanish eksponentsial vaqt bilan (2s, 4s, 8s, maks 15s)
         const delay = Math.min(2000 * Math.pow(1.5, reconnectAttemptsRef.current), 15000)
         reconnectAttemptsRef.current += 1
-        updateWsMonitorState({
-          status: 'reconnecting',
-          reconnectAttempts: reconnectAttemptsRef.current,
-        })
-        recordWsEvent('system', 'reconnecting', {
-          attempt: reconnectAttemptsRef.current,
-          delay_ms: Math.round(delay),
-          code: closeEvent.code,
-        })
         reconnectTimeoutRef.current = setTimeout(() => {
           connect()
         }, delay)
       }
     } catch {
       setStatus('error')
-      updateWsMonitorState({
-        status: 'error',
-        lastError: 'WebSocket obyektini yaratib bo‘lmadi',
-      })
     }
   }, [])
 
   const sendWsEvent = useCallback((event: string, payload: Record<string, any> = {}) => {
     if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
-      const msgPayload = {
-        event,
-        ...payload,
-      }
-      socketRef.current.send(JSON.stringify(msgPayload))
-      recordWsEvent('out', event, msgPayload)
-    }
-  }, [])
-
-  const sendPing = useCallback(() => {
-    if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
-      const nowIso = new Date().toISOString()
-      pingSentAtMsRef.current = typeof performance !== 'undefined' ? performance.now() : Date.now()
-      const payload = { event: 'ping', type: 'ping' }
-      socketRef.current.send(JSON.stringify(payload))
-      updateWsMonitorState({ lastPingAt: nowIso })
-      recordWsEvent('out', 'ping', payload)
+      socketRef.current.send(
+        JSON.stringify({
+          event,
+          ...payload,
+        })
+      )
     }
   }, [])
 
@@ -370,7 +293,6 @@ export function useSupportSocket({
     enterChat,
     leaveChat,
     sendTyping,
-    sendPing,
     reconnect: connect,
   }
 }

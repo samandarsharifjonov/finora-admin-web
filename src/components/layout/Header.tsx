@@ -16,7 +16,6 @@ import {
   FileText,
   Smartphone,
   ScrollText,
-  Terminal,
   ArrowRight,
   X,
 } from 'lucide-react'
@@ -62,9 +61,6 @@ function getRouteMeta(pathname: string): RouteMeta {
   }
   if (pathname.startsWith('/audit-logs')) {
     return { title: 'Adminlar harakati', subtitle: 'Adminlar bajargan amallar oqimi (Super Admin)' }
-  }
-  if (pathname.startsWith('/developer')) {
-    return { title: 'Dasturchi rejimi', subtitle: 'API inspektor va jonli WebSocket monitor (Super Admin)' }
   }
   if (pathname.startsWith('/terms')) {
     return { title: 'Foydalanish shartlari', subtitle: 'Huquqiy hujjatlar tahriri' }
@@ -114,7 +110,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             { to: '/protected-users', label: 'Himoyalangan hisoblar', desc: 'VIP / himoyalangan profillar', icon: ShieldAlert },
             { to: '/admins', label: 'Adminlar va rollar', desc: 'Jamoa ruxsatlari', icon: ShieldCheck },
             { to: '/audit-logs', label: 'Adminlar harakati', desc: 'Adminlar harakatlari oqimi', icon: ScrollText },
-            { to: '/developer', label: 'Dasturchi rejimi', desc: 'API inspektor va WebSocket monitor', icon: Terminal },
           ]
         : []),
       ...(hasPermission('terms.manage')
