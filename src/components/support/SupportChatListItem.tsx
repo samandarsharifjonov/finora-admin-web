@@ -70,7 +70,7 @@ export const SupportChatListItem: React.FC<SupportChatListItemProps> = ({
           <h3 className="truncate text-xs font-bold text-slate-900 dark:text-white">
             {userName}
           </h3>
-          <span className="shrink-0 text-[10px] tabular-nums text-slate-400">
+          <span className="shrink-0 text-[11px] tabular-nums text-slate-400">
             {chat.last_message_at ? formatDate(chat.last_message_at) : ''}
           </span>
         </div>
@@ -104,14 +104,14 @@ export const SupportChatListItem: React.FC<SupportChatListItemProps> = ({
             {isBlocked && (
               <span
                 title="Bloklangan"
-                className="rounded bg-rose-100 px-1 py-0.5 text-[9px] font-bold text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                className="rounded bg-rose-100 px-1 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950 dark:text-rose-300"
               >
                 <Ban className="h-2.5 w-2.5 inline" />
               </span>
             )}
 
             {unreadCount > 0 && (
-              <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9.5px] font-black text-white">
+              <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-black text-white">
                 {unreadCount}
               </span>
             )}

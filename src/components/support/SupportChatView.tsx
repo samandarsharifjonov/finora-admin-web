@@ -101,7 +101,7 @@ export const SupportChatView: React.FC<SupportChatViewProps> = ({
       lastDate = msgDate
       renderedMessagesWithDates.push(
         <div key={`date-${msg.created_at}-${msg.id}`} className="flex justify-center my-3">
-          <span className="rounded-full border border-slate-200/70 bg-white/85 px-3 py-0.5 text-[10.5px] font-bold text-slate-600 backdrop-blur-xs select-none dark:border-dark-border/80 dark:bg-dark-card/85 dark:text-slate-300">
+          <span className="rounded-full border border-slate-200/70 bg-white/85 px-3 py-0.5 text-[11px] font-bold text-slate-600 backdrop-blur-xs select-none dark:border-dark-border/80 dark:bg-dark-card/85 dark:text-slate-300">
             {msgDate}
           </span>
         </div>
@@ -166,7 +166,7 @@ export const SupportChatView: React.FC<SupportChatViewProps> = ({
             <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
               Hali xabarlar mavjud emas
             </p>
-            <p className="text-[11px] text-slate-400 max-w-xs">
+            <p className="text-[12px] text-slate-400 max-w-xs">
               Muloqotni boshlash uchun quyidagi maydonga xabar yozing yoki tezkor shablonlardan foydalaning.
             </p>
           </div>
@@ -180,7 +180,7 @@ export const SupportChatView: React.FC<SupportChatViewProps> = ({
 
       {/* Typing indicator */}
       {isUserTyping && (
-        <div className="shrink-0 px-4 py-1 text-[11px] font-semibold text-finora-600 dark:text-finora-400 flex items-center gap-1.5 bg-slate-100/70 dark:bg-dark-cardSecondary/60 border-t border-slate-200/50 dark:border-dark-border/50">
+        <div className="shrink-0 px-4 py-1 text-[12px] font-semibold text-finora-600 dark:text-finora-400 flex items-center gap-1.5 bg-slate-100/70 dark:bg-dark-cardSecondary/60 border-t border-slate-200/50 dark:border-dark-border/50">
           <span className="flex gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-current animate-bounce" />
             <span className="h-1.5 w-1.5 rounded-full bg-current animate-bounce [animation-delay:0.2s]" />

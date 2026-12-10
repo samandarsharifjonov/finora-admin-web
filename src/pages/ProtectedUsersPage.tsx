@@ -152,7 +152,7 @@ export const ProtectedUsersPage: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               Himoyalangan Akkauntlar
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full border border-finora-500/30 bg-finora-500/15 px-2.5 py-0.5 text-[11px] font-bold text-finora-800 dark:text-finora-300">
+            <span className="inline-flex items-center gap-1 rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-2.5 py-0.5 text-[12px] font-bold text-finora-800 dark:text-finora-300">
               <Lock className="h-3 w-3" />
               Faqat Super Admin
             </span>
@@ -174,7 +174,7 @@ export const ProtectedUsersPage: React.FC = () => {
 
           <button
             onClick={handleOpenAddModal}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm shadow-finora-500/25 transition-all hover:bg-finora-400 active:scale-95 focus:outline-none focus:ring-2 focus:ring-finora-500/30"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400 active:scale-95 focus:outline-none focus:ring-2 focus:ring-finora-500/30"
           >
             <UserPlus className="h-4 w-4" />
             Yangi hisob qo'shish
@@ -191,7 +191,7 @@ export const ProtectedUsersPage: React.FC = () => {
       )}
 
       {successMsg && (
-        <div className="flex items-center gap-3 rounded-2xl border border-finora-500/30 bg-finora-500/10 p-3.5 text-xs text-finora-800 dark:border-finora-500/30 dark:bg-finora-500/15 dark:text-finora-300">
+        <div className="flex items-center gap-3 rounded-2xl border border-finora-200 bg-finora-50 p-3.5 text-xs text-finora-800 dark:border-finora-500/30 dark:bg-finora-500/15 dark:text-finora-300">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-finora-600 dark:text-finora-400" />
           <p className="font-semibold">{successMsg}</p>
         </div>
@@ -203,14 +203,14 @@ export const ProtectedUsersPage: React.FC = () => {
         <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-dark-border dark:bg-dark-card">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Jami himoyalangan</span>
-            <div className="rounded-xl border border-finora-500/20 bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
+            <div className="rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
               <ShieldCheck className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2.5 text-2xl font-black text-slate-900 dark:text-white">
             {totalProtected}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">VIP & Asoschilar ro'yxati</span>
+          <span className="text-[12px] font-medium text-slate-400">VIP & Asoschilar ro'yxati</span>
         </div>
 
         {/* Card 2: Jami Kirim */}
@@ -224,7 +224,7 @@ export const ProtectedUsersPage: React.FC = () => {
           <div className="mt-2.5 text-2xl font-black text-emerald-600 dark:text-emerald-400">
             {formatCurrency(totalIncomeAll)}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">Barcha davr uchun</span>
+          <span className="text-[12px] font-medium text-slate-400">Barcha davr uchun</span>
         </div>
 
         {/* Card 3: Jami Chiqim */}
@@ -238,7 +238,7 @@ export const ProtectedUsersPage: React.FC = () => {
           <div className="mt-2.5 text-2xl font-black text-rose-600 dark:text-rose-400">
             {formatCurrency(totalExpenseAll)}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">Barcha davr uchun</span>
+          <span className="text-[12px] font-medium text-slate-400">Barcha davr uchun</span>
         </div>
 
         {/* Card 4: Tranzaksiyalar */}
@@ -252,7 +252,7 @@ export const ProtectedUsersPage: React.FC = () => {
           <div className="mt-2.5 text-2xl font-black text-slate-900 dark:text-white">
             {totalTransactions.toLocaleString()}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">Bajarilgan operatsiyalar</span>
+          <span className="text-[12px] font-medium text-slate-400">Bajarilgan operatsiyalar</span>
         </div>
       </div>
 
@@ -261,11 +261,11 @@ export const ProtectedUsersPage: React.FC = () => {
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-dark-border">
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-finora-600 dark:text-finora-400" />
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            <h2 className="text-xs font-bold text-slate-700 dark:text-slate-300">
               Himoyalangan Hisoblar Ro'yxati
             </h2>
           </div>
-          <span className="rounded-full border border-finora-500/25 bg-finora-500/10 px-2.5 py-0.5 text-[11px] font-bold text-finora-800 dark:text-finora-300">
+          <span className="rounded-full border border-finora-500/25 bg-finora-50 dark:bg-finora-500/15 px-2.5 py-0.5 text-[12px] font-bold text-finora-800 dark:text-finora-300">
             {users.length} ta hisob
           </span>
         </div>
@@ -277,7 +277,7 @@ export const ProtectedUsersPage: React.FC = () => {
           </div>
         ) : users.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="rounded-2xl border border-finora-500/20 bg-finora-500/10 p-3.5 text-finora-600 dark:text-finora-400">
+            <div className="rounded-2xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-3.5 text-finora-600 dark:text-finora-400">
               <ShieldCheck className="h-8 w-8" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">
@@ -288,7 +288,7 @@ export const ProtectedUsersPage: React.FC = () => {
             </p>
             <button
               onClick={handleOpenAddModal}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm shadow-finora-500/25 transition-all hover:bg-finora-400"
+              className="mt-4 inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400"
             >
               <UserPlus className="h-4 w-4" />
               Hisob qo'shish
@@ -297,7 +297,7 @@ export const ProtectedUsersPage: React.FC = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200/80 bg-slate-50/75 text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
+              <thead className="border-b border-slate-200/80 bg-slate-50/75 text-[11px] font-bold text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-5 py-3">Foydalanuvchi</th>
                   <th scope="col" className="px-5 py-3">Status</th>
@@ -332,8 +332,8 @@ export const ProtectedUsersPage: React.FC = () => {
                               <ShieldCheck className="h-4 w-4 text-finora-500" />
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-400 truncate max-w-xs">{user.email}</div>
-                          <div className="mt-0.5 text-[10px] text-slate-400">
+                          <div className="text-[12px] text-slate-400 truncate max-w-xs">{user.email}</div>
+                          <div className="mt-0.5 text-[11px] text-slate-400">
                             Auth: <span className="font-semibold uppercase text-slate-500 dark:text-slate-400">{user.auth_provider}</span>
                           </div>
                         </div>
@@ -341,7 +341,7 @@ export const ProtectedUsersPage: React.FC = () => {
                     </td>
 
                     <td className="px-5 py-3.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-finora-500/30 bg-finora-500/15 px-2.5 py-0.5 text-[10.5px] font-bold text-finora-800 dark:text-finora-300">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-2.5 py-0.5 text-[11px] font-bold text-finora-800 dark:text-finora-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-finora-500"></span>
                         Himoyalangan
                       </span>
@@ -352,7 +352,7 @@ export const ProtectedUsersPage: React.FC = () => {
                         {formatDate(user.protected_at)}
                       </div>
                       {user.protected_by_email && (
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-[11px] text-slate-400">
                           Admin: <span className="font-medium text-slate-500 dark:text-slate-400">{user.protected_by_email}</span>
                         </div>
                       )}
@@ -405,7 +405,7 @@ export const ProtectedUsersPage: React.FC = () => {
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-dark-border">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-finora-500/20 bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
+                <div className="rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
                   <UserPlus className="h-5 w-5" />
                 </div>
                 <div>
@@ -471,7 +471,7 @@ export const ProtectedUsersPage: React.FC = () => {
                       onClick={() => toggleSelectUser(cand.user_id)}
                       className={`flex cursor-pointer items-center justify-between p-3 transition ${
                         isSelected
-                          ? 'bg-finora-500/10 dark:bg-finora-500/15'
+                          ? 'bg-finora-50 dark:bg-finora-500/15'
                           : 'hover:bg-slate-50 dark:hover:bg-dark-cardSecondary/50'
                       }`}
                     >
@@ -491,11 +491,11 @@ export const ProtectedUsersPage: React.FC = () => {
                           <div className="text-xs font-bold text-slate-900 dark:text-white">
                             {cand.full_name || 'Nomaʼlum'}
                           </div>
-                          <div className="text-[11px] text-slate-400">{cand.email}</div>
+                          <div className="text-[12px] text-slate-400">{cand.email}</div>
                         </div>
                       </div>
 
-                      <div className="text-right text-[11px]">
+                      <div className="text-right text-[12px]">
                         <div className="font-semibold text-slate-700 dark:text-slate-300">
                           {cand.transaction_count} ta tranzaksiya
                         </div>
@@ -524,7 +524,7 @@ export const ProtectedUsersPage: React.FC = () => {
                 <button
                   onClick={handleAddSubmit}
                   disabled={submittingAdd || selectedUserIds.length === 0}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm shadow-finora-500/25 transition-all hover:bg-finora-400 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400 disabled:opacity-40"
                 >
                   {submittingAdd ? (
                     <RefreshCw className="h-4 w-4 animate-spin text-slate-950" />

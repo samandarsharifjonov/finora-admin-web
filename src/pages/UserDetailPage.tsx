@@ -148,7 +148,7 @@ export const UserDetailPage: React.FC = () => {
         </p>
         <Link
           to="/users"
-          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-finora-700"
+          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-on-brand shadow-md hover:bg-finora-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Foydalanuvchilar ro'yxatiga qaytish
         </Link>
@@ -199,12 +199,12 @@ export const UserDetailPage: React.FC = () => {
 
   // 4. Category Donut Slices
   const categoryColors = [
-    '#10B981', // emerald
-    '#6366F1', // indigo
-    '#F59E0B', // amber
-    '#EC4899', // pink
-    '#06B6D4', // cyan
-    '#8B5CF6', // purple
+    'var(--chart-1)', // emerald
+    'var(--chart-2)', // blue
+    'var(--chart-3)', // amber
+    'var(--chart-5)', // pink
+    'var(--chart-axis)', // gray
+    'var(--chart-4)', // purple
   ]
   const topCats = user.top_categories || []
   const categorySlices: DonutSlice[] = topCats.length > 0
@@ -214,7 +214,7 @@ export const UserDetailPage: React.FC = () => {
         color: c.category_color || c.color || categoryColors[i % categoryColors.length],
       }))
     : [
-        { name: 'Xarajatlar', value: user.total_expense || 0, color: '#F59E0B' },
+        { name: 'Xarajatlar', value: user.total_expense || 0, color: 'var(--chart-3)' },
       ]
 
   // 5. Ecosystem Radar Data
@@ -288,10 +288,10 @@ export const UserDetailPage: React.FC = () => {
     ? Object.entries(devicePlatformMap).map(([plat, count]) => ({
         name: plat,
         value: count,
-        color: plat === 'iOS' ? '#6366F1' : plat === 'Android' ? '#3B82F6' : '#F59E0B',
+        color: plat === 'iOS' ? 'var(--chart-4)' : plat === 'Android' ? 'var(--chart-2)' : 'var(--chart-3)',
       }))
     : [
-        { name: 'Mobil ilova', value: 1, color: '#3B82F6' },
+        { name: 'Mobil ilova', value: 1, color: 'var(--chart-2)' },
       ]
 
   const renderCardMoney = (amount: number | string | undefined | null, colorClass: string) => {
@@ -301,7 +301,7 @@ export const UserDetailPage: React.FC = () => {
         <span className="text-xl sm:text-[21px] xl:text-[23px] font-black tracking-tight truncate">
           {value}
         </span>
-        <span className="text-[11px] font-bold opacity-75 uppercase tracking-tight shrink-0">
+        <span className="text-[12px] font-bold opacity-75 uppercase tracking-tight shrink-0">
           {unit}
         </span>
       </div>
@@ -368,15 +368,15 @@ export const UserDetailPage: React.FC = () => {
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {user.is_blocked ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">
                     <Ban className="h-3 w-3" /> Bloklangan: {user.blocked_reason || 'Sababsiz'}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
                     <CheckCircle className="h-3 w-3" /> Faol
                   </span>
                 )}
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-300">
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-300">
                   Kirish: {user.auth_provider || 'Email'}
                 </span>
                 {user.telegram_chat_id ? (
@@ -384,7 +384,7 @@ export const UserDetailPage: React.FC = () => {
                     href={user.telegram_username ? `https://t.me/${user.telegram_username.replace(/^@/, '')}` : undefined}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-0.5 text-[10px] font-bold text-[#229ED9] hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 transition-colors border border-sky-200 dark:border-sky-800"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-[#229ED9] hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 transition-colors border border-sky-200 dark:border-sky-800"
                     title={`Telegram Chat ID: ${user.telegram_chat_id}`}
                     onClick={(e) => { if (!user.telegram_username) e.preventDefault() }}
                   >
@@ -392,13 +392,13 @@ export const UserDetailPage: React.FC = () => {
                     <span>Telegram: {user.telegram_username ? `@${user.telegram_username.replace(/^@/, '')}` : `ID: ${user.telegram_chat_id}`}</span>
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] text-slate-400 dark:bg-dark-cardSecondary dark:text-slate-500">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] text-slate-400 dark:bg-dark-cardSecondary dark:text-slate-500">
                     <TelegramIcon className="h-3 w-3 opacity-50" />
                     <span>Telegram ulanmagan</span>
                   </span>
                 )}
                 {user.last_activity_at && (
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[11px] text-slate-400">
                     Oxirgi tashrif: {formatDate(user.last_activity_at)}
                   </span>
                 )}
@@ -457,7 +457,7 @@ export const UserDetailPage: React.FC = () => {
           <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
             <div className="min-w-0 flex-1">
               {renderCardMoney(user.balance ?? 0, 'text-slate-900 dark:text-white')}
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 truncate">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-emerald-600 dark:text-emerald-400 truncate">
                 <TrendingUp className="h-3.5 w-3.5 shrink-0" />
                 <span>{(user.balance ?? 0) >= 0 ? 'Ijobiy qoldiq' : 'Taqchillik'}</span>
               </div>
@@ -466,10 +466,10 @@ export const UserDetailPage: React.FC = () => {
               data={balanceSparkline}
               width={56}
               isPositive={(user.balance ?? 0) >= 0}
-              color={(user.balance ?? 0) >= 0 ? '#10B981' : '#F43F5E'}
+              color={(user.balance ?? 0) >= 0 ? 'var(--chart-1)' : 'var(--chart-5)'}
             />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Hamyonlar & kartalar:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">Faol hisoblar</span>
           </div>
@@ -488,14 +488,14 @@ export const UserDetailPage: React.FC = () => {
           <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
             <div className="min-w-0 flex-1">
               {renderCardMoney(user.total_income ?? 0, 'text-emerald-600 dark:text-emerald-400')}
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 truncate">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-emerald-600 dark:text-emerald-400 truncate">
                 <Check className="h-3.5 w-3.5 shrink-0" />
                 <span>Tushumlar oqimi</span>
               </div>
             </div>
-            <SparklineChart data={incomeSparkline} width={56} isPositive={true} color="#10B981" />
+            <SparklineChart data={incomeSparkline} width={56} isPositive={true} color="var(--chart-1)" />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Oxirgi 12 oy:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">
               {formatCompactCurrency(user.total_income ?? 0)}
@@ -516,13 +516,13 @@ export const UserDetailPage: React.FC = () => {
           <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
             <div className="min-w-0 flex-1">
               {renderCardMoney(user.total_expense ?? 0, 'text-rose-600 dark:text-rose-400')}
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 truncate">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-amber-600 dark:text-amber-400 truncate">
                 <span>{user.transaction_count ?? 0} ta tranzaksiya</span>
               </div>
             </div>
-            <SparklineChart data={expenseSparkline} width={56} isPositive={false} color="#F59E0B" />
+            <SparklineChart data={expenseSparkline} width={56} isPositive={false} color="var(--chart-3)" />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Soliq cheklari:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">{user.receipt_count ?? 0} ta skan</span>
           </div>
@@ -534,7 +534,7 @@ export const UserDetailPage: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Finora AI & Ijtimoiy
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-finora-50 text-finora-600 dark:bg-finora-500/15 dark:text-finora-400">
               <Sparkles className="h-4 w-4" />
             </div>
           </div>
@@ -544,17 +544,17 @@ export const UserDetailPage: React.FC = () => {
                 <span className="text-xl sm:text-[21px] xl:text-[23px] font-black tracking-tight truncate">
                   {user.ai_message_count ?? 0}
                 </span>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-tight shrink-0">
+                <span className="text-[12px] font-bold text-slate-400 uppercase tracking-tight shrink-0">
                   xabar
                 </span>
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-purple-600 dark:text-purple-400 truncate">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-finora-600 dark:text-finora-400 truncate">
                 <span>+{user.ai_transaction_count ?? 0} ta AI amal</span>
               </div>
             </div>
-            <SparklineChart data={aiSparkline} width={56} color="#8B5CF6" />
+            <SparklineChart data={aiSparkline} width={56} color="var(--chart-1)" />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Do'stlar tarmog'i:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">{user.friend_count ?? 0} ta do'st</span>
           </div>
@@ -606,7 +606,7 @@ export const UserDetailPage: React.FC = () => {
                     <span className="font-bold text-slate-900 dark:text-white">
                       {formatCompactCurrency(cat.total_amount)}
                     </span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[11px] text-slate-400">
                       ({cat.percentage ? Math.round(cat.percentage) : 0}%)
                     </span>
                   </div>
@@ -660,7 +660,7 @@ export const UserDetailPage: React.FC = () => {
             </div>
             <div className="mt-1 flex items-center justify-between text-slate-500 dark:text-slate-400">
               <span>Oxirgi faollik:</span>
-              <span className="text-[10.5px] font-semibold text-slate-700 dark:text-slate-300">
+              <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 {user.last_activity_at ? formatDate(user.last_activity_at) : 'Yaqinda'}
               </span>
             </div>
@@ -690,16 +690,16 @@ export const UserDetailPage: React.FC = () => {
                   <div className="flex items-center gap-1.5 font-bold text-xs text-slate-900 dark:text-white">
                     <span>Finora Telegram Boti</span>
                     {user.telegram_chat_id ? (
-                      <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[9.5px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                      <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                         Ulangan
                       </span>
                     ) : (
-                      <span className="rounded bg-slate-200 px-1.5 py-0.2 text-[9.5px] font-semibold text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-400">
+                      <span className="rounded bg-slate-200 px-1.5 py-0.2 text-[11px] font-semibold text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-400">
                         Ulanmagan
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[12px] text-slate-500 dark:text-slate-400">
                     {user.telegram_chat_id
                       ? `Telegram Chat ID: ${user.telegram_chat_id}`
                       : "Foydalanuvchi hisobini hali Telegram botga ulamagan"}
@@ -742,13 +742,13 @@ export const UserDetailPage: React.FC = () => {
                       <div className="font-semibold text-xs text-slate-900 dark:text-white">
                         {d.device_name || d.device_type || "Noma'lum qurilma"}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-[12px] text-slate-400">
                         OS: {d.os_version || '-'} &bull; Versiya: {d.app_version || '-'}
                       </div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[9.5px] font-semibold text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-300">
+                    <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-300">
                       {formatDate(d.last_seen)}
                     </span>
                   </div>
@@ -767,7 +767,7 @@ export const UserDetailPage: React.FC = () => {
                 Oxirgi tranzaksiyalar ({user.recent_transactions?.length || 0} ta)
               </h2>
             </div>
-            <span className="rounded-md bg-slate-100 dark:bg-dark-cardSecondary px-2 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+            <span className="rounded-md bg-slate-100 dark:bg-dark-cardSecondary px-2 py-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               Oxirgi 30 tagacha
             </span>
           </div>
@@ -794,7 +794,7 @@ export const UserDetailPage: React.FC = () => {
                       <div className="font-semibold text-xs text-slate-900 dark:text-white truncate">
                         {t.description || t.category_name || "Noma'lum xarajat"}
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate">
+                      <div className="text-[11px] text-slate-400 truncate">
                         {t.category_name} &bull; {t.transaction_date}
                       </div>
                     </div>
@@ -832,7 +832,7 @@ export const UserDetailPage: React.FC = () => {
             </div>
 
             <div className="mt-3.5">
-              <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
                 Sabab:
               </label>
               <textarea

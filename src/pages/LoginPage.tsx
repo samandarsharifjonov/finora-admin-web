@@ -254,7 +254,7 @@ export const LoginPage: React.FC = () => {
       <main className="relative z-10 flex flex-1 items-center justify-center p-4 sm:p-6 my-auto">
         <div className="w-full max-w-[420px]">
           {/* Minimalist Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 p-6 sm:p-8 shadow-2xl shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/90 dark:shadow-black/50 transition-all">
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl dark:border-dark-border dark:bg-dark-card transition-all">
             {/* Header: in QR mode, no big logo above */}
             <div className="text-center">
               {authMode === 'password' && (
@@ -320,15 +320,15 @@ export const LoginPage: React.FC = () => {
                 />
 
                 {/* Minimalist 3-Step Scan Guide */}
-                <div className="mt-5 w-full rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 text-[11.5px] text-slate-600 dark:border-white/5 dark:bg-slate-900/40 dark:text-slate-300 space-y-2">
+                <div className="mt-5 w-full rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 text-[12px] text-slate-600 dark:border-white/5 dark:bg-slate-900/40 dark:text-slate-300 space-y-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finora-500/20 text-[10px] font-black text-finora-800 dark:text-finora-300">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finora-50 dark:bg-finora-500/15 text-[11px] font-black text-finora-800 dark:text-finora-300">
                       1
                     </span>
                     <span>Finora mobil ilovasini oching</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finora-500/20 text-[10px] font-black text-finora-800 dark:text-finora-300">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finora-50 dark:bg-finora-500/15 text-[11px] font-black text-finora-800 dark:text-finora-300">
                       2
                     </span>
                     <span className="truncate">
@@ -336,7 +336,7 @@ export const LoginPage: React.FC = () => {
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finora-500/20 text-[10px] font-black text-finora-800 dark:text-finora-300">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-finora-50 dark:bg-finora-500/15 text-[11px] font-black text-finora-800 dark:text-finora-300">
                       3
                     </span>
                     <span>Kodni skanerlab, <strong>Face ID</strong> bilan tasdiqlang</span>
@@ -354,7 +354,7 @@ export const LoginPage: React.FC = () => {
                     <ShieldCheck className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
                     <div>
                       <p className="font-bold">Xavfsizlik blokirovkasi faol</p>
-                      <p className="text-[11px] opacity-90 mt-0.5">
+                      <p className="text-[12px] opacity-90 mt-0.5">
                         Xavfsizlik uchun tizim vaqtincha to'xtatildi. Qayta urinish: <strong>{cooldownSeconds} soniya</strong>
                       </p>
                     </div>
@@ -428,7 +428,7 @@ export const LoginPage: React.FC = () => {
                         Eslab qolish
                       </span>
                     </label>
-                    <span className="text-[11px] font-semibold text-finora-600 dark:text-finora-400">
+                    <span className="text-[12px] font-semibold text-finora-600 dark:text-finora-400">
                       Faqat ma'murlar uchun
                     </span>
                   </div>
@@ -436,11 +436,11 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={passwordLoading || cooldownSeconds > 0}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-finora-500 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-finora-500/25 transition-all hover:bg-finora-400 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-finora-500 py-3 text-sm font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {passwordLoading ? (
                       <div className="flex items-center gap-2">
-                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950 border-t-transparent" />
+                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                         <span>Tekshirilmoqda...</span>
                       </div>
                     ) : cooldownSeconds > 0 ? (

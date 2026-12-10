@@ -216,7 +216,7 @@ export const UsersPage: React.FC = () => {
         {/* Active Filters (Date & Platform) */}
         {(Boolean(startDate || endDate) || platform !== 'all') && (
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-dark-border/60 text-xs">
-            <span className="text-slate-500 dark:text-slate-400 font-medium text-[11px]">Faol filtrlar:</span>
+            <span className="text-slate-500 dark:text-slate-400 font-medium text-[12px]">Faol filtrlar:</span>
             {Boolean(startDate || endDate) && (
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-finora-200 bg-finora-50/80 px-2.5 py-1 text-xs font-bold text-finora-700 dark:border-finora-800 dark:bg-finora-950/40 dark:text-finora-300">
                 <span>
@@ -263,7 +263,7 @@ export const UsersPage: React.FC = () => {
       <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-dark-border dark:bg-dark-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
+            <thead className="border-b border-slate-200 bg-slate-50/75 text-[12px] font-bold text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
               <tr>
                 <th className="px-5 py-3.5">Foydalanuvchi</th>
                 <th className="px-5 py-3.5">Balans</th>
@@ -313,12 +313,12 @@ export const UsersPage: React.FC = () => {
                                 {u.full_name || 'Noma\'lum'}
                               </Link>
                               {u.is_super_admin && (
-                                <span className="rounded bg-amber-100 px-1 py-0.2 text-[9px] font-extrabold text-amber-800 dark:bg-amber-950 dark:text-amber-400">
+                                <span className="rounded bg-amber-100 px-1 py-0.2 text-[11px] font-extrabold text-amber-800 dark:bg-amber-950 dark:text-amber-400">
                                   OWNER
                                 </span>
                               )}
                               {u.is_admin && !u.is_super_admin && (
-                                <span className="rounded bg-finora-100 px-1 py-0.2 text-[9px] font-bold text-finora-700 dark:bg-finora-950 dark:text-finora-300">
+                                <span className="rounded bg-finora-100 px-1 py-0.2 text-[11px] font-bold text-finora-700 dark:bg-finora-950 dark:text-finora-300">
                                   ADMIN
                                 </span>
                               )}
@@ -329,7 +329,7 @@ export const UsersPage: React.FC = () => {
                               )}
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                              <span className="truncate text-[11px] text-slate-400">
+                              <span className="truncate text-[12px] text-slate-400">
                                 {u.email}
                               </span>
                               {u.telegram_chat_id && (
@@ -337,7 +337,7 @@ export const UsersPage: React.FC = () => {
                                   href={u.telegram_username ? `https://t.me/${u.telegram_username.replace(/^@/, '')}` : undefined}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded bg-sky-50 px-1.5 py-0.5 text-[9.5px] font-bold text-[#229ED9] hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 transition-colors shrink-0"
+                                  className="inline-flex items-center gap-1 rounded bg-sky-50 px-1.5 py-0.5 text-[11px] font-bold text-[#229ED9] hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300 transition-colors shrink-0"
                                   title={`Telegram Chat ID: ${u.telegram_chat_id}`}
                                   onClick={(e) => { if (!u.telegram_username) e.preventDefault() }}
                                 >
@@ -366,34 +366,34 @@ export const UsersPage: React.FC = () => {
                       </td>
 
                       {/* Last Active */}
-                      <td className="px-5 py-3.5 text-[11px]">
+                      <td className="px-5 py-3.5 text-[12px]">
                         {u.last_activity_at ? (
                           <div className="flex flex-col">
                             <span className="font-semibold text-slate-800 dark:text-slate-200">
                               {formatDate(u.last_activity_at)}
                             </span>
-                            <span className="text-[10px] text-emerald-600 dark:text-emerald-400">
+                            <span className="text-[11px] text-emerald-600 dark:text-emerald-400">
                               tizimga kirgan
                             </span>
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic text-[10px]">Kirilmagan</span>
+                          <span className="text-slate-400 italic text-[11px]">Kirilmagan</span>
                         )}
                       </td>
 
                       {/* Registered Date */}
-                      <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 text-[11px]">
+                      <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 text-[12px]">
                         {formatDate(regDate)}
                       </td>
 
                       {/* Status */}
                       <td className="px-5 py-3.5">
                         {u.is_blocked ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">
                             <Ban className="h-3 w-3" /> Bloklangan
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
                             <CheckCircle className="h-3 w-3" /> Faol
                           </span>
                         )}
@@ -488,7 +488,7 @@ export const UsersPage: React.FC = () => {
         }}
       >
         <div>
-          <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+          <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
             Sabab:
           </label>
           <textarea

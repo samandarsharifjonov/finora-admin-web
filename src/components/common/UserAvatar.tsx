@@ -11,7 +11,7 @@ interface UserAvatarProps {
 }
 
 const sizeClasses = {
-  sm: 'h-7 w-7 text-[10px]',
+  sm: 'h-7 w-7 text-[11px]',
   md: 'h-9 w-9 text-xs',
   lg: 'h-12 w-12 text-sm',
   xl: 'h-16 w-16 text-lg',
@@ -55,7 +55,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
       className={cn(
         sizeClasses[size],
         shapeClass,
-        'shrink-0 flex items-center justify-center bg-finora-500/15 font-bold text-finora-700 dark:text-finora-400 border border-finora-500/20 select-none aspect-square overflow-hidden',
+        'shrink-0 flex items-center justify-center bg-finora-50 dark:bg-finora-500/15 font-bold text-finora-700 dark:text-finora-400 border border-finora-200 dark:border-finora-500/30 select-none aspect-square overflow-hidden',
         className
       )}
     >

@@ -92,7 +92,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       <div
         className={`relative max-w-[82%] sm:max-w-[70%] md:max-w-[60%] rounded-2xl p-3 shadow-xs transition-all ${
           isAdmin
-            ? 'rounded-br-xs bg-finora-500 text-slate-950 font-medium'
+            ? 'rounded-br-xs bg-finora-500 text-on-brand font-medium'
             : 'rounded-bl-xs border border-slate-200/80 bg-white text-slate-900 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-white'
         }`}
       >
@@ -101,11 +101,11 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
           <div
             className={`mb-2 rounded-lg border-l-3 px-2.5 py-1 text-[11px] ${
               isAdmin
-                ? 'border-slate-900/40 bg-slate-950/10 text-slate-900'
+                ? 'border-on-brand/40 bg-on-brand/10 text-on-brand'
                 : 'border-finora-500 bg-slate-50 dark:bg-dark-card text-slate-600 dark:text-slate-300'
             }`}
           >
-            <span className="font-bold block text-[10px]">
+            <span className="font-bold block text-[11px]">
               {message.reply_to_message.sender_name || 'Xabar'}
             </span>
             <p className="truncate line-clamp-1">{message.reply_to_message.text}</p>
@@ -128,15 +128,15 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
         {message.media_url && message.message_type === 'voice' && (
           <div
             className={`mb-1.5 flex items-center gap-3 rounded-xl p-2.5 ${
-              isAdmin ? 'bg-black/10' : 'bg-slate-100 dark:bg-dark-card'
+              isAdmin ? 'bg-on-brand/10' : 'bg-slate-100 dark:bg-dark-card'
             }`}
           >
             <button
               onClick={() => toggleAudio(message.media_url!)}
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm transition-transform active:scale-95 ${
                 isAdmin
-                  ? 'bg-slate-950 text-white'
-                  : 'bg-finora-500 text-slate-950 font-bold'
+                  ? 'bg-on-brand text-finora-500'
+                  : 'bg-finora-500 text-on-brand font-bold'
               }`}
             >
               {isPlayingAudio ? (
@@ -147,9 +147,9 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
             </button>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <span className="text-[11px] font-bold">Ovozli xabar</span>
+                <span className="text-[12px] font-bold">Ovozli xabar</span>
                 {message.media_duration ? (
-                  <span className="text-[10px] opacity-75">
+                  <span className="text-[11px] opacity-75">
                     ({message.media_duration} soniya)
                   </span>
                 ) : null}
@@ -161,7 +161,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
                     key={i}
                     style={{ height: `${h}%` }}
                     className={`w-1 rounded-full ${
-                      isAdmin ? 'bg-slate-950/40' : 'bg-slate-400 dark:bg-slate-500'
+                      isAdmin ? 'bg-on-brand/50' : 'bg-slate-400 dark:bg-slate-500'
                     }`}
                   />
                 ))}
@@ -182,13 +182,13 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
             <div className="flex justify-end gap-1.5">
               <button
                 onClick={() => setIsEditing(false)}
-                className="rounded px-2 py-0.5 text-[10px] font-bold bg-black/10 hover:bg-black/20"
+                className="rounded px-2 py-0.5 text-[11px] font-bold bg-black/10 hover:bg-black/20"
               >
                 Bekor
               </button>
               <button
                 onClick={handleSaveEdit}
-                className="rounded px-2 py-0.5 text-[10px] font-bold bg-black text-white"
+                className="rounded px-2 py-0.5 text-[11px] font-bold bg-black text-white"
               >
                 Saqlash
               </button>
@@ -204,8 +204,8 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
 
         {/* Meta info: Time, Status, Edited */}
         <div
-          className={`mt-1 flex items-center justify-end gap-1 text-[9.5px] select-none ${
-            isAdmin ? 'text-slate-950/70' : 'text-slate-400'
+          className={`mt-1 flex items-center justify-end gap-1 text-[11px] select-none ${
+            isAdmin ? 'text-on-brand/80' : 'text-slate-400'
           }`}
         >
           {message.is_edited && <span>(tahrirlandi)</span>}
@@ -218,15 +218,15 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
                 <Clock className="h-3 w-3 animate-spin" />
               ) : message.has_error ? (
                 <span title="Yuborilmadi">
-                  <AlertCircle className="h-3 w-3 text-rose-700" />
+                  <AlertCircle className="h-3 w-3 text-on-brand" />
                 </span>
               ) : message.is_read ? (
                 <span title="O‘qildi">
-                  <CheckCheck className="h-3.5 w-3.5 text-slate-950 font-bold" />
+                  <CheckCheck className="h-3.5 w-3.5 text-on-brand" />
                 </span>
               ) : (
                 <span title="Yetkazildi">
-                  <Check className="h-3.5 w-3.5 text-slate-950/70" />
+                  <Check className="h-3.5 w-3.5 text-on-brand/80" />
                 </span>
               )}
             </>
@@ -239,7 +239,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
             {message.reactions.map((r, i) => (
               <span
                 key={i}
-                className="rounded-full bg-black/10 dark:bg-white/10 px-1.5 py-0.5 text-[10px]"
+                className="rounded-full bg-black/10 dark:bg-white/10 px-1.5 py-0.5 text-[11px]"
               >
                 {r.reaction} {r.count > 1 ? r.count : ''}
               </span>

@@ -149,7 +149,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <X className="h-3 w-3" />
             </button>
           </div>
-          <span className="text-[11px] font-medium text-slate-500">
+          <span className="text-[12px] font-medium text-slate-500">
             Rasm biriktirildi
           </span>
         </div>
@@ -207,7 +207,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           type="button"
           onClick={handleSend}
           disabled={(!text.trim() && !mediaUrl) || sending || uploading}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-finora-500 text-slate-950 font-bold shadow-sm transition-all hover:bg-finora-400 active:scale-95 disabled:opacity-40 disabled:hover:bg-finora-500 disabled:active:scale-100"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-finora-500 text-on-brand font-bold shadow-sm transition-all hover:bg-finora-400 active:scale-95 disabled:opacity-40 disabled:hover:bg-finora-500 disabled:active:scale-100"
         >
           {sending ? (
             <Loader2 className="h-4 w-4 animate-spin" />

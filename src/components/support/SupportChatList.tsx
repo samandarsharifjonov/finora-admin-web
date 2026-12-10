@@ -65,7 +65,7 @@ export const SupportChatList: React.FC<SupportChatListProps> = ({
               Murojaatlar
             </h2>
             {stats.unreadChats > 0 && (
-              <span className="flex h-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[10px] font-black text-white animate-pulse">
+              <span className="flex h-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[11px] font-black text-white animate-pulse">
                 {stats.unreadChats}
               </span>
             )}
@@ -76,7 +76,7 @@ export const SupportChatList: React.FC<SupportChatListProps> = ({
             <button
               onClick={onOpenBroadcast}
               title="Barcha foydalanuvchilar chatiga umumiy xabar yuborish"
-              className="flex items-center gap-1.5 rounded-lg bg-finora-600 hover:bg-finora-700 px-2 py-1 text-[11px] font-bold text-white shadow-2xs transition-colors shrink-0"
+              className="flex items-center gap-1.5 rounded-lg bg-finora-600 hover:bg-finora-700 px-2 py-1 text-[12px] font-bold text-on-brand shadow-2xs transition-colors shrink-0"
             >
               <Megaphone className="h-3 w-3" />
               <span className="hidden sm:inline">Umumiy xabar</span>
@@ -122,16 +122,16 @@ export const SupportChatList: React.FC<SupportChatListProps> = ({
                 onClick={() => onTabChange(t.id as FilterTab)}
                 className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
                   isTabActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-2xs'
+                    ? 'bg-finora-500 text-on-brand shadow-2xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-dark-cardSecondary dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 <span>{t.label}</span>
                 {t.count > 0 && (
                   <span
-                    className={`rounded-full px-1 text-[9px] font-black ${
+                    className={`rounded-full px-1 text-[11px] font-black ${
                       isTabActive
-                        ? 'bg-finora-500 text-slate-950'
+                        ? 'bg-on-brand/20 text-on-brand'
                         : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
                     }`}
                   >

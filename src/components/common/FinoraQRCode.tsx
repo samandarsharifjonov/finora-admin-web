@@ -172,13 +172,13 @@ export const FinoraQRCode: React.FC<FinoraQRCodeProps> = ({
               <span className="mt-2.5 text-xs font-bold tracking-wide text-emerald-700">
                 Tasdiqlandi!
               </span>
-              <span className="text-[11px] text-slate-500">Tizimga yo'naltirilmoqda...</span>
+              <span className="text-[12px] text-slate-500">Tizimga yo'naltirilmoqda...</span>
             </div>
           ) : isLoading || (!matrixData && token && !isExpired) ? (
             /* LOADING STATE */
             <div className="flex flex-col items-center justify-center gap-2.5 text-slate-400">
               <RefreshCw className="h-7 w-7 animate-spin text-finora-500" />
-              <span className="text-[11px] font-medium text-slate-500">
+              <span className="text-[12px] font-medium text-slate-500">
                 QR kod tayyorlanmoqda...
               </span>
             </div>
@@ -280,14 +280,14 @@ export const FinoraQRCode: React.FC<FinoraQRCodeProps> = ({
                 <AlertCircle className="h-5 w-5" />
               </div>
               <p className="mt-2 text-xs font-bold text-slate-800">QR kod eskirgan</p>
-              <p className="mt-0.5 text-[10.5px] text-slate-500 max-w-[170px]">
+              <p className="mt-0.5 text-[11px] text-slate-500 max-w-[170px]">
                 Xavfsizlik maqsadida sessiya 60 soniyada yangilanadi
               </p>
               {onRefresh && (
                 <button
                   type="button"
                   onClick={onRefresh}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition-all hover:bg-finora-400 active:scale-95"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-3.5 py-1.5 text-xs font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400 active:scale-95"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span>Yangilash</span>
@@ -307,7 +307,7 @@ export const FinoraQRCode: React.FC<FinoraQRCodeProps> = ({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-finora-500 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-finora-500" />
             </span>
-            <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+            <span className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
               Skanerlashga tayyor
             </span>
           </div>
@@ -336,7 +336,7 @@ export const FinoraQRCode: React.FC<FinoraQRCodeProps> = ({
                   fill="transparent"
                 />
               </svg>
-              <span className="absolute text-[8.5px] font-bold text-slate-700 dark:text-slate-200">
+              <span className="absolute text-[10px] font-bold text-slate-700 dark:text-slate-200">
                 {timeLeft}
               </span>
             </div>
@@ -358,7 +358,7 @@ export const FinoraQRCode: React.FC<FinoraQRCodeProps> = ({
       {error && (
         <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50/80 p-2.5 text-xs text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 max-w-[260px]">
           <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
-          <span className="font-medium text-[11px] leading-tight">{error}</span>
+          <span className="font-medium text-[12px] leading-tight">{error}</span>
         </div>
       )}
     </div>

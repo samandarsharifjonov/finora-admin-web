@@ -38,7 +38,7 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
   width = 60,
   isPositive = true,
 }) => {
-  const chartColor = color || (isPositive ? '#10B981' : '#F43F5E')
+  const chartColor = color || (isPositive ? 'var(--chart-1)' : 'var(--chart-5)')
   const safeData = Array.isArray(data) ? data : []
   const chartData = safeData.map((val, idx) => ({ idx, val: typeof val === 'number' && !isNaN(val) ? val : 0 }))
   const uniqueId = React.useId()
@@ -100,17 +100,17 @@ export const GroupedBarChart: React.FC<GroupedBarChartProps> = ({
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             {title}
           </h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[12px] text-slate-500 dark:text-slate-400">
             {subtitle}
           </p>
         </div>
         <div className="flex items-center gap-3 text-xs font-semibold">
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-slate-700 dark:bg-slate-300" />
+            <span className="h-2.5 w-2.5 rounded-full bg-chart-1" />
             <span className="text-slate-600 dark:text-slate-300">Kirim</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+            <span className="h-2.5 w-2.5 rounded-full bg-chart-3" />
             <span className="text-slate-600 dark:text-slate-300">Chiqim</span>
           </div>
         </div>
@@ -118,19 +118,20 @@ export const GroupedBarChart: React.FC<GroupedBarChartProps> = ({
 
       <div style={{ height: `${height}px` }} className="w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={safeData} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
+          <BarChart data={safeData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-slate-200 dark:text-dark-border" />
             <XAxis
               dataKey="label"
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 11, fill: '#94A3B8' }}
+              tick={{ fontSize: 11, fill: 'var(--chart-axis)' }}
               dy={6}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 10, fill: '#94A3B8' }}
+              tick={{ fontSize: 11, fill: 'var(--chart-axis)' }}
+              width={84}
               tickFormatter={(v) => formatCompactCurrency(v)}
             />
             <Tooltip
@@ -141,11 +142,11 @@ export const GroupedBarChart: React.FC<GroupedBarChartProps> = ({
                   return (
                     <div className="rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur-sm dark:border-dark-border dark:bg-dark-card/95">
                       <p className="font-bold text-xs text-slate-900 dark:text-white mb-1.5">{label || ''}</p>
-                      <div className="space-y-1 text-[11px]">
+                      <div className="space-y-1 text-[12px]">
                         {inc !== undefined && (
                           <p className="flex items-center justify-between gap-4 text-slate-700 dark:text-slate-300">
                             <span className="flex items-center gap-1.5">
-                              <span className="h-2 w-2 rounded-full bg-slate-700 dark:bg-slate-300" /> Kirim:
+                              <span className="h-2 w-2 rounded-full bg-chart-1" /> Kirim:
                             </span>
                             <strong className="font-bold text-emerald-600 dark:text-emerald-400">
                               +{formatCompactCurrency(inc)}
@@ -155,7 +156,7 @@ export const GroupedBarChart: React.FC<GroupedBarChartProps> = ({
                         {exp !== undefined && (
                           <p className="flex items-center justify-between gap-4 text-slate-700 dark:text-slate-300">
                             <span className="flex items-center gap-1.5">
-                              <span className="h-2 w-2 rounded-full bg-amber-500" /> Chiqim:
+                              <span className="h-2 w-2 rounded-full bg-chart-3" /> Chiqim:
                             </span>
                             <strong className="font-bold text-rose-600 dark:text-rose-400">
                               -{formatCompactCurrency(exp)}
@@ -169,8 +170,8 @@ export const GroupedBarChart: React.FC<GroupedBarChartProps> = ({
                 return null
               }}
             />
-            <Bar dataKey="income" fill="#334155" radius={[4, 4, 0, 0]} maxBarSize={14} className="dark:fill-slate-300" />
-            <Bar dataKey="expense" fill="#F59E0B" radius={[4, 4, 0, 0]} maxBarSize={14} />
+            <Bar dataKey="income" fill="var(--chart-1)" radius={[4, 4, 0, 0]} maxBarSize={14} />
+            <Bar dataKey="expense" fill="var(--chart-3)" radius={[4, 4, 0, 0]} maxBarSize={14} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -208,17 +209,17 @@ export const EcosystemRadarChart: React.FC<EcosystemRadarProps> = ({
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             {title}
           </h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[12px] text-slate-500 dark:text-slate-400">
             {subtitle}
           </p>
         </div>
         <div className="flex items-center gap-3 text-xs font-semibold">
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="h-2 w-2 rounded-full bg-chart-1" />
             <span className="text-slate-600 dark:text-slate-300">Joriy</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-indigo-500" />
+            <span className="h-2 w-2 rounded-full bg-chart-2" />
             <span className="text-slate-600 dark:text-slate-300">Me'yor</span>
           </div>
         </div>
@@ -230,21 +231,21 @@ export const EcosystemRadarChart: React.FC<EcosystemRadarProps> = ({
             <PolarGrid stroke="currentColor" className="text-slate-200 dark:text-dark-border" />
             <PolarAngleAxis
               dataKey="metric"
-              tick={{ fontSize: 10, fill: '#64748B', fontWeight: 600 }}
+              tick={{ fontSize: 11, fill: 'var(--chart-axis)', fontWeight: 600 }}
             />
             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
             <Radar
               name="Joriy"
               dataKey="score"
-              stroke="#10B981"
-              fill="#10B981"
+              stroke="var(--chart-1)"
+              fill="var(--chart-1)"
               fillOpacity={0.35}
             />
             <Radar
               name="Me'yor"
               dataKey="benchmark"
-              stroke="#6366F1"
-              fill="#6366F1"
+              stroke="var(--chart-2)"
+              fill="var(--chart-2)"
               fillOpacity={0.18}
             />
             <Tooltip
@@ -255,10 +256,10 @@ export const EcosystemRadarChart: React.FC<EcosystemRadarProps> = ({
                   return (
                     <div className="rounded-xl border border-slate-200 bg-white/95 p-2.5 shadow-lg backdrop-blur-sm dark:border-dark-border dark:bg-dark-card/95 text-xs">
                       <p className="font-bold text-slate-900 dark:text-white">{item.metric || ''}</p>
-                      <p className="text-emerald-600 dark:text-emerald-400 mt-1">
+                      <p className="text-slate-600 dark:text-slate-300 mt-1">
                         Joriy: <strong>{item.score ?? 0}%</strong>
                       </p>
-                      <p className="text-indigo-600 dark:text-indigo-400">
+                      <p className="text-slate-600 dark:text-slate-300">
                         Me'yor: <strong>{item.benchmark ?? 0}%</strong>
                       </p>
                     </div>
@@ -294,23 +295,23 @@ export const NewCustomersBarChart: React.FC<NewCustomersBarProps> = ({ data = []
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">
           Yangi foydalanuvchilar
         </h3>
-        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">
           Oylik o'sish
         </span>
       </div>
 
       <div style={{ height: `${height}px` }} className="w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={safeData} margin={{ top: 8, right: 4, left: -24, bottom: 0 }}>
+          <BarChart data={safeData} margin={{ top: 8, right: 4, left: -16, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-slate-200 dark:text-dark-border" />
             <XAxis
               dataKey="label"
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 10, fill: '#94A3B8' }}
+              tick={{ fontSize: 11, fill: 'var(--chart-axis)' }}
               dy={4}
             />
-            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 9, fill: '#94A3B8' }} />
+            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: 'var(--chart-axis)' }} />
             <Tooltip
               content={({ active, payload, label }) => {
                 if (active && payload && payload.length) {
@@ -327,7 +328,7 @@ export const NewCustomersBarChart: React.FC<NewCustomersBarProps> = ({ data = []
                 return null
               }}
             />
-            <Bar dataKey="count" fill="#334155" radius={[4, 4, 0, 0]} maxBarSize={14} className="hover:opacity-85 dark:fill-slate-400" />
+            <Bar dataKey="count" fill="var(--chart-1)" radius={[4, 4, 0, 0]} maxBarSize={14} className="hover:opacity-85" />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -370,7 +371,7 @@ export const EngagementDonutChart: React.FC<EngagementDonutProps> = ({
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">
           {title}
         </h3>
-        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">
           {subtitle}
         </span>
       </div>
@@ -417,14 +418,14 @@ export const EngagementDonutChart: React.FC<EngagementDonutProps> = ({
           <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
             {showCurrency ? formatCompactCurrency(total) : total.toLocaleString()}
           </span>
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+          <span className="text-[11px] font-semibold text-slate-400">
             {totalLabel}
           </span>
         </div>
       </div>
 
       {/* Legend below */}
-      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]">
+      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]">
         {safeData.map((item, idx) => (
           <div key={idx} className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
@@ -551,7 +552,7 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">
           {title}
         </h3>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+        <p className="text-[12px] text-slate-500 dark:text-slate-400">
           {subtitle}
         </p>
       </div>
@@ -562,9 +563,8 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
           <svg className="w-full max-w-[240px] h-[125px] overflow-visible select-none" viewBox="0 0 220 130">
             <defs>
               <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#F59E0B" />
-                <stop offset="50%" stopColor="#3B82F6" />
-                <stop offset="100%" stopColor="#10B981" />
+                <stop offset="0%" stopColor="var(--chart-1)" />
+                <stop offset="100%" stopColor="var(--chart-1)" />
               </linearGradient>
               <filter id={`needle-shadow-${uniqueId}`} x="-20%" y="-20%" width="140%" height="140%">
                 <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#000000" floodOpacity="0.3" />
@@ -575,10 +575,9 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
             <path
               d="M 38 110 A 72 72 0 0 1 182 110"
               fill="none"
-              stroke="#E2E8F0"
+              stroke="var(--chart-grid)"
               strokeWidth="14"
               strokeLinecap="round"
-              className="dark:stroke-slate-800"
             />
 
             {/* Gradient Progress Arc */}
@@ -617,7 +616,7 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
             {/* Speedometer Needle (Pointer + Tail) */}
             <path
               d={needlePath}
-              fill="#EF4444"
+              fill="var(--chart-axis)"
               filter={`url(#needle-shadow-${uniqueId})`}
             />
 
@@ -627,14 +626,14 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
               cy="110"
               r="7"
               className="fill-slate-900 dark:fill-slate-100"
-              stroke="#EF4444"
+              stroke="var(--chart-axis)"
               strokeWidth="1.5"
             />
             <circle
               cx="110"
               cy="110"
               r="2.5"
-              fill="#EF4444"
+              fill="var(--chart-axis)"
             />
           </svg>
         </div>
@@ -648,7 +647,7 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
               Ball
             </span>
           </div>
-          <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold mt-0.5 ${badgeConfig.color}`}>
+          <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold mt-0.5 ${badgeConfig.color}`}>
             {badgeConfig.text}
           </span>
         </div>
@@ -656,7 +655,7 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
 
       {/* Breakdown mini table */}
       <div className="overflow-hidden rounded-xl border border-slate-100 dark:border-dark-border/60">
-        <table className="w-full text-left text-[11px]">
+        <table className="w-full text-left text-[12px]">
           <thead className="bg-slate-50 text-slate-400 dark:bg-dark-cardSecondary/50 font-semibold">
             <tr>
               <th className="py-1.5 px-3">Guruh</th>
@@ -668,7 +667,7 @@ export const CustomerSatisfactionGauge: React.FC<CustomerGaugeProps> = ({
             {safeBreakdown.map((row, i) => (
               <tr key={i} className="hover:bg-slate-50/50 dark:hover:bg-dark-cardSecondary/30">
                 <td className="py-1.5 px-3 font-medium">
-                  {row.category} <span className="text-[9.5px] text-slate-400">{row.range}</span>
+                  {row.category} <span className="text-[11px] text-slate-400">{row.range}</span>
                 </td>
                 <td className="py-1.5 px-2 text-right font-bold text-slate-900 dark:text-white">
                   {row.proportion}
@@ -707,17 +706,17 @@ export const CashflowWaveAreaChart: React.FC<WaveAreaChartProps> = ({ data = [],
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             Moliyaviy Aylanma To'lqini
           </h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[12px] text-slate-500 dark:text-slate-400">
             Kunlik kassa oqimlari dinamikasi
           </p>
         </div>
         <div className="flex items-center gap-3 text-xs font-semibold">
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-slate-800 dark:bg-slate-300" />
+            <span className="h-2 w-2 rounded-full bg-chart-1" />
             <span className="text-slate-600 dark:text-slate-300">Kirim</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
+            <span className="h-2 w-2 rounded-full bg-chart-3" />
             <span className="text-slate-600 dark:text-slate-300">Chiqim</span>
           </div>
         </div>
@@ -725,15 +724,15 @@ export const CashflowWaveAreaChart: React.FC<WaveAreaChartProps> = ({ data = [],
 
       <div style={{ height: `${height}px` }} className="w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={safeData} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
+          <AreaChart data={safeData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="incomeWave" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#334155" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#334155" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.0} />
               </linearGradient>
               <linearGradient id="expenseWave" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#F59E0B" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0.0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-slate-200 dark:text-dark-border" />
@@ -741,13 +740,14 @@ export const CashflowWaveAreaChart: React.FC<WaveAreaChartProps> = ({ data = [],
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 10, fill: '#94A3B8' }}
+              tick={{ fontSize: 11, fill: 'var(--chart-axis)' }}
               dy={6}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 10, fill: '#94A3B8' }}
+              tick={{ fontSize: 11, fill: 'var(--chart-axis)' }}
+              width={84}
               tickFormatter={(v) => formatCompactCurrency(v)}
             />
             <Tooltip
@@ -770,7 +770,7 @@ export const CashflowWaveAreaChart: React.FC<WaveAreaChartProps> = ({ data = [],
                         {exp !== undefined && (
                           <div className="flex items-center justify-between gap-4">
                             <span className="text-slate-500">Chiqim:</span>
-                            <strong className="font-bold text-amber-600 dark:text-amber-400">
+                            <strong className="font-bold text-rose-600 dark:text-rose-400">
                               -{formatCompactCurrency(exp)}
                             </strong>
                           </div>
@@ -785,16 +785,15 @@ export const CashflowWaveAreaChart: React.FC<WaveAreaChartProps> = ({ data = [],
             <Area
               type="monotone"
               dataKey="income"
-              stroke="#334155"
+              stroke="var(--chart-1)"
               strokeWidth={2.4}
               fillOpacity={1}
               fill="url(#incomeWave)"
-              className="dark:stroke-slate-300"
             />
             <Area
               type="monotone"
               dataKey="expense"
-              stroke="#F59E0B"
+              stroke="var(--chart-3)"
               strokeWidth={2.4}
               fillOpacity={1}
               fill="url(#expenseWave)"
@@ -854,13 +853,13 @@ export const PodiumRanking: React.FC<PodiumRankingProps> = ({
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             {title}
           </h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[12px] text-slate-500 dark:text-slate-400">
             Kunlik amallar va faollik bo'yicha
           </p>
         </div>
         <Link
           to="/users"
-          className="text-[11px] font-semibold text-finora-700 hover:underline dark:text-finora-400"
+          className="text-[12px] font-semibold text-finora-700 hover:underline dark:text-finora-400"
         >
           Barchasi →
         </Link>
@@ -878,14 +877,14 @@ export const PodiumRanking: React.FC<PodiumRankingProps> = ({
               <div className="rounded-full p-0.5 ring-2 ring-slate-300 ring-offset-2 ring-offset-white dark:ring-offset-dark-card shadow-sm">
                 <UserAvatar src={top2.avatar} name={top2.name} email={top2.email} size="md" shape="circle" />
               </div>
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 text-[10px] font-black text-slate-800 shadow border-2 border-white dark:border-dark-card">
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 text-[11px] font-black text-slate-800 shadow border-2 border-white dark:border-dark-card">
                 2
               </span>
             </div>
             <span className="mt-2 text-xs font-bold text-slate-800 dark:text-slate-200 truncate max-w-[76px] text-center group-hover:text-finora-600">
               {formatFirstName(top2.name)}
             </span>
-            <span className="text-[11px] font-black text-slate-500 dark:text-slate-400">
+            <span className="text-[12px] font-black text-slate-500 dark:text-slate-400">
               {formatScore(top2.score)}
             </span>
           </Link>
@@ -924,14 +923,14 @@ export const PodiumRanking: React.FC<PodiumRankingProps> = ({
               <div className="rounded-full p-0.5 ring-2 ring-amber-700/60 ring-offset-2 ring-offset-white dark:ring-offset-dark-card shadow-sm">
                 <UserAvatar src={top3.avatar} name={top3.name} email={top3.email} size="md" shape="circle" />
               </div>
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-700 text-[10px] font-black text-white shadow border-2 border-white dark:border-dark-card">
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-700 text-[11px] font-black text-white shadow border-2 border-white dark:border-dark-card">
                 3
               </span>
             </div>
             <span className="mt-2 text-xs font-bold text-slate-800 dark:text-slate-200 truncate max-w-[76px] text-center group-hover:text-finora-600">
               {formatFirstName(top3.name)}
             </span>
-            <span className="text-[11px] font-black text-slate-500 dark:text-slate-400">
+            <span className="text-[12px] font-black text-slate-500 dark:text-slate-400">
               {formatScore(top3.score)}
             </span>
           </Link>
@@ -947,7 +946,7 @@ export const PodiumRanking: React.FC<PodiumRankingProps> = ({
             className="flex items-center justify-between rounded-xl px-2.5 py-1.5 transition-colors hover:bg-slate-50 dark:hover:bg-dark-cardSecondary/60"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="text-[11px] font-bold text-slate-400 w-3 text-center">{u?.rank || i + 4}</span>
+              <span className="text-[12px] font-bold text-slate-400 w-3 text-center">{u?.rank || i + 4}</span>
               <UserAvatar src={u?.avatar} name={u?.name} email={u?.email} size="sm" shape="circle" />
               <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
                 {u?.name || 'Foydalanuvchi'}

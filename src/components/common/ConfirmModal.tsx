@@ -28,19 +28,19 @@ const VARIANT_CONFIG: Record<
     icon: ShieldAlert,
     iconWrap: 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400',
     confirmBtn:
-      'bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500/30 shadow-sm shadow-rose-600/20',
+      'bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500/30 shadow-sm',
   },
   warning: {
     icon: AlertTriangle,
     iconWrap: 'bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400',
     confirmBtn:
-      'bg-amber-600 text-white hover:bg-amber-700 focus:ring-amber-500/30 shadow-sm shadow-amber-600/20',
+      'bg-amber-600 text-white hover:bg-amber-700 focus:ring-amber-500/30 shadow-sm',
   },
   info: {
     icon: Info,
-    iconWrap: 'bg-finora-500/15 text-finora-700 dark:bg-finora-500/20 dark:text-finora-400',
+    iconWrap: 'bg-finora-50 text-finora-700 dark:bg-finora-500/20 dark:text-finora-400',
     confirmBtn:
-      'bg-finora-500 text-slate-950 hover:bg-finora-400 focus:ring-finora-500/30 shadow-sm shadow-finora-500/20',
+      'bg-finora-500 text-on-brand hover:bg-finora-400 focus:ring-finora-500/30 shadow-sm',
   },
 }
 

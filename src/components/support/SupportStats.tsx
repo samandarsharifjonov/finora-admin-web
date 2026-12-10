@@ -54,18 +54,18 @@ export const SupportStats: React.FC<SupportStatsProps> = ({ stats }) => {
             className={`flex items-center justify-between rounded-2xl border p-4 shadow-sm transition-all ${c.bg}`}
           >
             <div>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{c.title}</p>
+              <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400">{c.title}</p>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
                   {c.value}
                 </span>
                 {c.hasBadge && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300 animate-pulse">
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300 animate-pulse">
                     Yangi
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">{c.desc}</p>
+              <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">{c.desc}</p>
             </div>
             <div className={`relative rounded-xl p-2.5 ${c.color} bg-white/70 dark:bg-slate-900/50 shadow-xs`}>
               <Icon className="h-5 w-5" />

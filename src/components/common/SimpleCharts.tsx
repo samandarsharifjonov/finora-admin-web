@@ -41,7 +41,7 @@ export const MonthlyDynamicsChart: React.FC<MonthlyDynamicsChartProps> = ({
   return (
     <div className="relative w-full">
       {/* Legend */}
-      <div className="flex items-center justify-end gap-4 pb-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-end gap-4 pb-2 text-[12px] font-semibold text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
           <span>Kirim</span>
@@ -76,7 +76,7 @@ export const MonthlyDynamicsChart: React.FC<MonthlyDynamicsChartProps> = ({
               >
                 {/* Tooltip */}
                 {isHovered && (
-                  <div className="absolute -top-16 z-20 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] shadow-sm dark:border-dark-border dark:bg-dark-card">
+                  <div className="absolute -top-16 z-20 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[12px] shadow-sm dark:border-dark-border dark:bg-dark-card">
                     <p className="font-bold text-slate-900 dark:text-white mb-0.5">{item.label}</p>
                     <div className="flex items-center gap-3">
                       <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -102,7 +102,7 @@ export const MonthlyDynamicsChart: React.FC<MonthlyDynamicsChartProps> = ({
                 </div>
 
                 {/* X-axis Label */}
-                <span className="absolute -bottom-6 text-[10.5px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="absolute -bottom-6 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   {item.label}
                 </span>
               </div>
@@ -142,7 +142,7 @@ export const OverviewFlowChart: React.FC<OverviewFlowChartProps> = ({
           <span className="font-bold text-slate-900 dark:text-white">
             Moliyaviy oqim
           </span>
-          <span className="text-slate-400 text-[11px]">Jami aylanma</span>
+          <span className="text-slate-400 text-[12px]">Jami aylanma</span>
         </div>
 
         {/* Progress ratio bar */}
@@ -193,7 +193,7 @@ export const OverviewFlowChart: React.FC<OverviewFlowChartProps> = ({
           />
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-3 flex items-center justify-between text-[12px] text-slate-500 dark:text-slate-400">
           <span>Bugun: <strong className="text-slate-900 dark:text-white">{dau.toLocaleString()} ta</strong></span>
           <span>Oyda: <strong className="text-slate-900 dark:text-white">{mau.toLocaleString()} ta</strong></span>
           <span>Amallar: <strong className="text-slate-900 dark:text-white">{totalTx.toLocaleString()} ta</strong></span>

@@ -214,7 +214,7 @@ export const AnalyticsPage: React.FC = () => {
               <div className="rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-dark-border dark:bg-dark-card overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
+                    <thead className="border-b border-slate-200 bg-slate-50/75 text-[12px] font-bold text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
                       <tr>
                         <th className="px-5 py-3.5">Toifa nomi</th>
                         <th className="px-5 py-3.5 text-center">Foydalanuvchilar</th>
@@ -237,7 +237,7 @@ export const AnalyticsPage: React.FC = () => {
                               <div className="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
                                 <span
                                   className="h-3 w-3 rounded-full shrink-0"
-                                  style={{ backgroundColor: c.color || '#92DF4F' }}
+                                  style={{ backgroundColor: c.color || 'var(--chart-1)' }}
                                 />
                                 <span>{c.name}</span>
                               </div>
@@ -287,7 +287,7 @@ export const AnalyticsPage: React.FC = () => {
                     {devicesData?.total_active_devices ?? 0} ta
                   </div>
                 </div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-finora-500/10 text-finora-600 dark:text-finora-400">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-finora-50 dark:bg-finora-500/15 text-finora-600 dark:text-finora-400">
                   <Smartphone className="h-6 w-6" />
                 </div>
               </div>
@@ -319,7 +319,7 @@ export const AnalyticsPage: React.FC = () => {
                           </div>
                           <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-dark-cardSecondary overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-finora-500 transition-all duration-500"
+                              className="h-full rounded-full bg-chart-1 transition-all duration-500"
                               style={{ width: `${Math.min(100, Math.max(3, p.percentage || 0))}%` }}
                             />
                           </div>
@@ -332,7 +332,7 @@ export const AnalyticsPage: React.FC = () => {
                 {/* Top App Versions */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-dark-border dark:bg-dark-card">
                   <div className="flex items-center gap-2 mb-4">
-                    <Info className="h-4 w-4 text-indigo-500" />
+                    <Info className="h-4 w-4 text-slate-500" />
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                       Ilova versiyalari
                     </h3>
@@ -355,7 +355,7 @@ export const AnalyticsPage: React.FC = () => {
                           </div>
                           <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-dark-cardSecondary overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-indigo-500 transition-all duration-500"
+                              className="h-full rounded-full bg-chart-2 transition-all duration-500"
                               style={{ width: `${Math.min(100, Math.max(3, v.percentage || 0))}%` }}
                             />
                           </div>
@@ -388,7 +388,7 @@ export const AnalyticsPage: React.FC = () => {
                         <span className="font-semibold text-xs text-slate-800 dark:text-slate-200 truncate pr-2">
                           {d.device_name}
                         </span>
-                        <span className="rounded-md bg-finora-500/10 px-2 py-0.5 text-[11px] font-bold text-finora-600 dark:text-finora-400 shrink-0">
+                        <span className="rounded-md bg-finora-50 dark:bg-finora-500/15 px-2 py-0.5 text-[12px] font-bold text-finora-600 dark:text-finora-400 shrink-0">
                           {d.count} ta
                         </span>
                       </div>
@@ -436,7 +436,7 @@ export const AnalyticsPage: React.FC = () => {
               {/* Reasons breakdown */}
               {deletionsData?.reasons_breakdown && deletionsData.reasons_breakdown.length > 0 && (
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-dark-border dark:bg-dark-card">
-                  <h3 className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                  <h3 className="font-bold text-xs text-slate-500 dark:text-slate-400 mb-3">
                     Ketish sabablari
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -488,15 +488,15 @@ export const AnalyticsPage: React.FC = () => {
                             <span className="font-bold text-slate-900 dark:text-white">
                               {d.full_name || d.email}
                             </span>
-                            <span className="text-[11px] text-slate-400">
+                            <span className="text-[12px] text-slate-400">
                               ({d.email})
                             </span>
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-medium text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-400 uppercase">
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-400 uppercase">
                               {d.auth_provider}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-slate-400">
+                            <span className="text-[12px] text-slate-400">
                               {formatDate(d.deleted_at)}
                             </span>
                             <button
@@ -517,7 +517,7 @@ export const AnalyticsPage: React.FC = () => {
                         </div>
 
                         {d.feedback && (
-                          <div className="mt-2 rounded-lg bg-slate-50 p-2 text-slate-500 dark:bg-dark-cardSecondary/60 dark:text-slate-400 text-[11px]">
+                          <div className="mt-2 rounded-lg bg-slate-50 p-2 text-slate-500 dark:bg-dark-cardSecondary/60 dark:text-slate-400 text-[12px]">
                             <span className="font-semibold">Foydalanuvchi fikri:</span> "{d.feedback}"
                           </div>
                         )}

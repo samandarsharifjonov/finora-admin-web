@@ -105,7 +105,7 @@ export const ReceiptsPage: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               Soliq OFD Cheklari
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full border border-finora-500/30 bg-finora-500/15 px-2.5 py-0.5 text-[11px] font-bold text-finora-800 dark:text-finora-300">
+            <span className="inline-flex items-center gap-1 rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-2.5 py-0.5 text-[12px] font-bold text-finora-800 dark:text-finora-300">
               <QrCode className="h-3 w-3" />
               OFD / Soliq
             </span>
@@ -133,14 +133,14 @@ export const ReceiptsPage: React.FC = () => {
         <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-dark-border dark:bg-dark-card">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Jami skanerlangan</span>
-            <div className="rounded-xl border border-finora-500/20 bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
+            <div className="rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
               <Receipt className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2.5 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
             {total.toLocaleString()}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">Soliq bazasidagi cheklar</span>
+          <span className="text-[12px] font-medium text-slate-400">Soliq bazasidagi cheklar</span>
         </div>
 
         {/* Card 2: Sahifadagi Aylanma */}
@@ -154,7 +154,7 @@ export const ReceiptsPage: React.FC = () => {
           <div className="mt-2.5 text-2xl font-black tabular-nums text-emerald-600 dark:text-emerald-400">
             {formatCurrency(totalAmount)}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">{receipts.length} ta chek summasi</span>
+          <span className="text-[12px] font-medium text-slate-400">{receipts.length} ta chek summasi</span>
         </div>
 
         {/* Card 3: O'rtacha Chek */}
@@ -168,21 +168,21 @@ export const ReceiptsPage: React.FC = () => {
           <div className="mt-2.5 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
             {formatCurrency(averageAmount)}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">Har bitta xarid uchun</span>
+          <span className="text-[12px] font-medium text-slate-400">Har bitta xarid uchun</span>
         </div>
 
         {/* Card 4: Tovar Pozitsiyalari */}
         <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-dark-border dark:bg-dark-card">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Tovar pozitsiyalari</span>
-            <div className="rounded-xl border border-finora-500/20 bg-finora-500/10 p-2 text-finora-700 dark:text-finora-400">
+            <div className="rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
               <ShoppingBag className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2.5 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
             {totalItems.toLocaleString()}
           </div>
-          <span className="text-[11px] font-medium text-slate-400">Xarid qilingan mahsulotlar</span>
+          <span className="text-[12px] font-medium text-slate-400">Xarid qilingan mahsulotlar</span>
         </div>
       </div>
 
@@ -210,7 +210,7 @@ export const ReceiptsPage: React.FC = () => {
               onClick={() => handlePaymentTypeChange(tab.id)}
               className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
                 paymentType === tab.id
-                  ? 'bg-finora-500 text-slate-950 shadow-sm shadow-finora-500/25'
+                  ? 'bg-finora-500 text-on-brand shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-dark-cardSecondary dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -233,11 +233,11 @@ export const ReceiptsPage: React.FC = () => {
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-dark-border">
           <div className="flex items-center gap-2">
             <Receipt className="h-4 w-4 text-finora-600 dark:text-finora-400" />
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            <h2 className="text-xs font-bold text-slate-700 dark:text-slate-300">
               OFD Cheklari Ro'yxati
             </h2>
           </div>
-          <span className="rounded-full border border-finora-500/25 bg-finora-500/10 px-2.5 py-0.5 text-[11px] font-bold text-finora-800 dark:text-finora-300">
+          <span className="rounded-full border border-finora-500/25 bg-finora-50 dark:bg-finora-500/15 px-2.5 py-0.5 text-[12px] font-bold text-finora-800 dark:text-finora-300">
             {total} ta chek
           </span>
         </div>
@@ -252,7 +252,7 @@ export const ReceiptsPage: React.FC = () => {
           </div>
         ) : receipts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="rounded-2xl border border-finora-500/20 bg-finora-500/10 p-3.5 text-finora-600 dark:text-finora-400">
+            <div className="rounded-2xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-3.5 text-finora-600 dark:text-finora-400">
               <Receipt className="h-8 w-8" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">
@@ -265,7 +265,7 @@ export const ReceiptsPage: React.FC = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200/80 bg-slate-50/75 text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
+              <thead className="border-b border-slate-200/80 bg-slate-50/75 text-[11px] font-bold text-slate-500 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-5 py-3">Savdo nuqtasi / Do'kon</th>
                   <th scope="col" className="px-5 py-3">Foydalanuvchi</th>
@@ -286,14 +286,14 @@ export const ReceiptsPage: React.FC = () => {
                     >
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="rounded-xl border border-finora-500/20 bg-finora-500/10 p-2 text-finora-700 dark:text-finora-400">
+                          <div className="rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-2 text-finora-700 dark:text-finora-400">
                             <Building2 className="h-4 w-4" />
                           </div>
                           <div>
                             <div className="font-bold text-slate-900 dark:text-white">
                               {rc.merchant_name || 'Nomaʼlum savdo nuqtasi'}
                             </div>
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[12px] text-slate-400">
                               STIR: <span className="font-mono text-slate-500 dark:text-slate-400">{rc.merchant_tin || '—'}</span>
                             </div>
                           </div>
@@ -305,7 +305,7 @@ export const ReceiptsPage: React.FC = () => {
                           <UserAvatar
                             src={rc.user_avatar}
                             name={rc.user_full_name || rc.user_email}
-                            className="h-8 w-8 text-[11px]"
+                            className="h-8 w-8 text-[12px]"
                           />
                           <div className="min-w-0">
                             <Link
@@ -314,17 +314,17 @@ export const ReceiptsPage: React.FC = () => {
                             >
                               {rc.user_full_name || 'Nomaʼlum'}
                             </Link>
-                            <div className="text-[10px] text-slate-400 truncate max-w-xs">{rc.user_email}</div>
+                            <div className="text-[11px] text-slate-400 truncate max-w-xs">{rc.user_email}</div>
                           </div>
                         </div>
                       </td>
 
                       <td className="px-5 py-3.5">
-                        <div className="space-y-0.5 font-mono text-[11px]">
+                        <div className="space-y-0.5 font-mono text-[12px]">
                           <div>
                             FP: <span className="font-bold text-slate-800 dark:text-slate-200">{rc.fiscal_sign || '—'}</span>
                           </div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-[11px] text-slate-400">
                             ID: {rc.receipt_id || `ID-${rc.id}`}
                           </div>
                         </div>
@@ -339,10 +339,10 @@ export const ReceiptsPage: React.FC = () => {
 
                       <td className="px-5 py-3.5">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                             isCard
                               ? 'border border-blue-500/20 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-950/40 dark:text-blue-300'
-                              : 'border border-finora-500/20 bg-finora-500/10 text-finora-800 dark:border-finora-500/30 dark:bg-finora-500/15 dark:text-finora-300'
+                              : 'border border-finora-200 bg-finora-50 text-finora-800 dark:border-finora-500/30 dark:bg-finora-500/15 dark:text-finora-300'
                           }`}
                         >
                           {isCard ? <CreditCard className="h-3 w-3" /> : <Banknote className="h-3 w-3" />}
@@ -354,7 +354,7 @@ export const ReceiptsPage: React.FC = () => {
                         <div className="font-black text-slate-900 dark:text-white">
                           {formatCurrency(rc.total_sum)}
                         </div>
-                        <div className="text-[10px] font-medium text-slate-400">
+                        <div className="text-[11px] font-medium text-slate-400">
                           {rc.item_count} ta tovar
                         </div>
                       </td>
@@ -362,7 +362,7 @@ export const ReceiptsPage: React.FC = () => {
                       <td className="px-5 py-3.5 text-right">
                         <button
                           onClick={() => handleViewReceipt(rc)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-finora-500/30 bg-finora-500/10 px-3 py-1.5 text-xs font-bold text-finora-800 transition hover:bg-finora-500 hover:text-slate-950 dark:text-finora-300 dark:hover:bg-finora-500 dark:hover:text-slate-950"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-3 py-1.5 text-xs font-bold text-finora-800 transition hover:bg-finora-500 hover:text-on-brand dark:text-finora-300 dark:hover:bg-finora-500 dark:hover:text-slate-950"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Chekni ko'rish
@@ -415,7 +415,7 @@ export const ReceiptsPage: React.FC = () => {
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-100 pb-4 dark:border-dark-border">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-finora-500/20 bg-finora-500/15 p-2.5 text-finora-700 dark:text-finora-400">
+                <div className="rounded-xl border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 p-2.5 text-finora-700 dark:text-finora-400">
                   <Receipt className="h-5 w-5" />
                 </div>
                 <div>
@@ -423,7 +423,7 @@ export const ReceiptsPage: React.FC = () => {
                     <h3 className="text-base font-black text-slate-900 dark:text-white">
                       {selectedReceipt.merchant_name || 'Fiskal Chek Tafsilotlari'}
                     </h3>
-                    <span className="rounded-full border border-finora-500/30 bg-finora-500/15 px-2 py-0.5 text-[10px] font-bold text-finora-800 dark:text-finora-300">
+                    <span className="rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-2 py-0.5 text-[11px] font-bold text-finora-800 dark:text-finora-300">
                       Soliq OFD
                     </span>
                   </div>
@@ -444,18 +444,18 @@ export const ReceiptsPage: React.FC = () => {
             {/* Soliq Receipt Simulation Card */}
             <div className="mt-4 rounded-xl border border-dashed border-slate-300/80 bg-slate-50/70 p-4 font-mono text-xs text-slate-700 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
               <div className="flex flex-col gap-1.5 border-b border-dashed border-slate-300 pb-3 text-center dark:border-dark-border">
-                <span className="text-[11px] font-black tracking-widest text-slate-900 uppercase dark:text-white">
+                <span className="text-[12px] font-black tracking-widest text-slate-900 uppercase dark:text-white">
                   O'ZBEKISTON RESPUBLIKASI SOLIQ QO'MITASI
                 </span>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[11px] text-slate-500">
                   ONLAYN NAZORAT-KASSA MASHINASI CHEKI
                 </span>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[11px] text-slate-400">
                   Terminal ID: {selectedReceipt.terminal_id || 'N/A'} &bull; Chek ID: {selectedReceipt.receipt_id || selectedReceipt.id}
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 py-3 text-[11px]">
+              <div className="grid grid-cols-2 gap-2 py-3 text-[12px]">
                 <div>
                   <span className="text-slate-400">Skanerlagan: </span>
                   <span className="font-bold text-slate-800 dark:text-slate-200">
@@ -474,7 +474,7 @@ export const ReceiptsPage: React.FC = () => {
             {/* Receipt Items Table */}
             <div className="mt-4">
               <div className="flex items-center justify-between pb-2">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <h4 className="text-[12px] font-bold text-slate-500 dark:text-slate-400">
                   Xarid qilingan tovar va xizmatlar ({selectedReceipt.items?.length || selectedReceipt.item_count} ta)
                 </h4>
                 {selectedReceipt.fiscal_sign && (
@@ -482,7 +482,7 @@ export const ReceiptsPage: React.FC = () => {
                     href={`https://ofd.soliq.uz/check?t=${selectedReceipt.fiscal_sign}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-finora-700 hover:text-finora-800 dark:text-finora-400 dark:hover:text-finora-300 hover:underline transition"
+                    className="inline-flex items-center gap-1 text-[12px] font-bold text-finora-700 hover:text-finora-800 dark:text-finora-400 dark:hover:text-finora-300 hover:underline transition"
                   >
                     <ExternalLink className="h-3 w-3" />
                     Soliq OFD Portalida tekshirish
@@ -497,7 +497,7 @@ export const ReceiptsPage: React.FC = () => {
               ) : selectedReceipt.items && selectedReceipt.items.length > 0 ? (
                 <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 dark:border-dark-border">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50/80 text-[10px] font-bold uppercase text-slate-500 dark:bg-dark-cardSecondary dark:text-slate-400 border-b border-slate-200/80 dark:border-dark-border">
+                    <thead className="bg-slate-50/80 text-[11px] font-bold uppercase text-slate-500 dark:bg-dark-cardSecondary dark:text-slate-400 border-b border-slate-200/80 dark:border-dark-border">
                       <tr>
                         <th className="px-3 py-2">#</th>
                         <th className="px-3 py-2">Tovar nomi</th>
@@ -510,11 +510,11 @@ export const ReceiptsPage: React.FC = () => {
                     <tbody className="divide-y divide-slate-100 dark:divide-dark-border/60">
                       {selectedReceipt.items.map((item, idx) => (
                         <tr key={item.id || idx} className="hover:bg-slate-50/50 dark:hover:bg-dark-cardSecondary/50">
-                          <td className="px-3 py-2 text-slate-400 font-mono text-[11px]">{idx + 1}</td>
+                          <td className="px-3 py-2 text-slate-400 font-mono text-[12px]">{idx + 1}</td>
                           <td className="px-3 py-2 font-semibold text-slate-800 dark:text-slate-200">
                             {item.name}
                           </td>
-                          <td className="px-3 py-2 font-mono text-[10.5px] text-slate-400">
+                          <td className="px-3 py-2 font-mono text-[11px] text-slate-400">
                             {item.catalog_code || '—'}
                           </td>
                           <td className="px-3 py-2 text-right text-slate-600 dark:text-slate-300 font-mono">
@@ -539,18 +539,18 @@ export const ReceiptsPage: React.FC = () => {
             </div>
 
             {/* Total Footer */}
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-finora-500/20 bg-finora-500/10 p-3.5 dark:border-finora-500/30 dark:bg-finora-500/15">
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-finora-200 bg-finora-50 p-3.5 dark:border-finora-500/30 dark:bg-finora-500/15">
               <div className="space-y-0.5">
-                <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
                   To'lov usuli: <span className="font-bold uppercase text-slate-900 dark:text-white">{selectedReceipt.payment_type || 'Nomaʼlum'}</span>
                 </span>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                   Fiskal belgi (ФП): {selectedReceipt.fiscal_sign || '—'}
                 </div>
               </div>
 
               <div className="text-right">
-                <span className="text-[10.5px] font-medium text-slate-500 dark:text-slate-400">Jami xarid summasi:</span>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Jami xarid summasi:</span>
                 <div className="text-lg font-black text-slate-950 dark:text-finora-300">
                   {formatCurrency(selectedReceipt.total_sum)}
                 </div>
@@ -561,7 +561,7 @@ export const ReceiptsPage: React.FC = () => {
             <div className="mt-5 flex justify-end">
               <button
                 onClick={() => setSelectedReceipt(null)}
-                className="rounded-xl bg-slate-900 px-5 py-2 text-xs font-bold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
+                className="rounded-xl bg-finora-500 px-5 py-2 text-xs font-bold text-on-brand transition hover:bg-finora-400"
               >
                 Yopish
               </button>

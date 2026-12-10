@@ -155,7 +155,7 @@ export const AdminsPage: React.FC = () => {
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 rounded-xl bg-finora-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-finora-500/25 transition-colors hover:bg-finora-600"
+            className="flex items-center gap-1.5 rounded-xl bg-finora-500 px-3.5 py-2 text-xs font-bold text-on-brand shadow-md transition-colors hover:bg-finora-600"
           >
             <UserPlus className="h-3.5 w-3.5" /> Admin tayinlash
           </button>
@@ -197,22 +197,22 @@ export const AdminsPage: React.FC = () => {
                       <h3 className="font-bold text-xs text-slate-900 dark:text-white">
                         {admin.full_name || 'Noma\'lum'}
                       </h3>
-                      <p className="text-[11px] text-slate-400 truncate max-w-[170px]">
+                      <p className="text-[12px] text-slate-400 truncate max-w-[170px]">
                         {admin.email}
                       </p>
                     </div>
                   </div>
                   {admin.is_super_admin && (
-                    <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                    <span className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400">
                       <Crown className="h-3 w-3" /> OWNER
                     </span>
                   )}
                 </div>
 
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-[12px] font-semibold text-slate-500 dark:text-slate-400">
                     <span>Ruxsatlar:</span>
-                    <span className="text-[10px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-slate-400 font-medium">
                       {admin.is_super_admin ? 'Cheksiz' : `${admin.permissions?.length || 0} ta`}
                     </span>
                   </div>
@@ -231,7 +231,7 @@ export const AdminsPage: React.FC = () => {
                             <span
                               key={code}
                               title={`${info.label} (${code})`}
-                              className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-medium ${info.color}`}
+                              className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[12px] font-medium ${info.color}`}
                             >
                               <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
                               <span>{info.shortLabel}</span>
@@ -240,7 +240,7 @@ export const AdminsPage: React.FC = () => {
                         })}
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-dashed border-slate-200 dark:border-dark-border p-2 text-center text-[11px] text-slate-400">
+                      <div className="rounded-lg border border-dashed border-slate-200 dark:border-dark-border p-2 text-center text-[12px] text-slate-400">
                         Hech qanday ruxsat berilmagan
                       </div>
                     )}
@@ -252,13 +252,13 @@ export const AdminsPage: React.FC = () => {
                 <div className="mt-4 pt-2.5 border-t border-slate-100 dark:border-dark-border/60 flex items-center justify-end gap-1.5">
                   <button
                     onClick={() => handleOpenEdit(admin)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[12px] font-semibold text-slate-700 hover:bg-slate-50 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     <Edit2 className="h-3 w-3" /> Ruxsatlar
                   </button>
                   <button
                     onClick={() => handleRevokeAdmin(admin)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400 dark:hover:border-rose-900/60 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[12px] font-semibold text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-400 dark:hover:border-rose-900/60 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
                   >
                     <Trash2 className="h-3 w-3" /> Bekor qilish
                   </button>
@@ -290,7 +290,7 @@ export const AdminsPage: React.FC = () => {
                     onClick={() => togglePermission(meta.code)}
                     className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-colors ${
                       checked
-                        ? 'border-finora-500/50 bg-finora-500/10 dark:border-finora-500/40 dark:bg-finora-950/20'
+                        ? 'border-finora-500/50 bg-finora-50 dark:border-finora-500/40 dark:bg-finora-950/20'
                         : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-dark-border dark:bg-dark-cardSecondary dark:hover:bg-slate-800'
                     }`}
                   >
@@ -305,11 +305,11 @@ export const AdminsPage: React.FC = () => {
                         <div className="text-xs font-bold text-slate-900 dark:text-white">
                           {meta.name || info.label}
                         </div>
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${info.color}`}>
+                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${info.color}`}>
                           {info.shortLabel}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      <div className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5">
                         {meta.description}
                       </div>
                     </div>
@@ -330,7 +330,7 @@ export const AdminsPage: React.FC = () => {
                 type="button"
                 disabled={actionLoading}
                 onClick={handleSavePermissions}
-                className="rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-finora-600/30 hover:bg-finora-700 disabled:opacity-50"
+                className="rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-on-brand shadow-md hover:bg-finora-700 disabled:opacity-50"
               >
                 {actionLoading ? 'Saqlanmoqda...' : 'Saqlash'}
               </button>
@@ -382,12 +382,12 @@ export const AdminsPage: React.FC = () => {
                         <div className="font-bold text-xs text-slate-900 dark:text-white">
                           {c.full_name || 'Noma\'lum'}
                         </div>
-                        <div className="text-[11px] text-slate-400">{c.email}</div>
+                        <div className="text-[12px] text-slate-400">{c.email}</div>
                       </div>
                     </div>
                     <button
                       onClick={() => handleAssignAdmin(c)}
-                      className="rounded-lg bg-finora-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-finora-700"
+                      className="rounded-lg bg-finora-600 px-3 py-1.5 text-xs font-bold text-on-brand hover:bg-finora-700"
                     >
                       Tayinlash
                     </button>

@@ -67,13 +67,13 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               {userName}
             </h2>
             {isBlocked && (
-              <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[9.5px] font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
+              <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
                 Bloklangan
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-2 text-[11px]">
+          <div className="flex items-center gap-2 text-[12px]">
             {isTyping ? (
               <span className="flex items-center gap-1 font-semibold text-finora-600 dark:text-finora-400 animate-pulse">
                 <span>yozmoqda</span>
@@ -107,7 +107,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               ? 'Real-vaqtda WebSocket ulangan'
               : 'Zaxira foniy sinxronizatsiya rejimi'
           }
-          className="hidden sm:flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-[10.5px] font-semibold text-slate-600 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300"
+          className="hidden sm:flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300"
         >
           {socketStatus === 'connected' ? (
             <>

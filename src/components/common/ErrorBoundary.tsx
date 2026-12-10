@@ -51,7 +51,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <button
                 onClick={this.handleReload}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-finora-600 px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-finora-700 active:scale-95"
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-finora-600 px-4 py-2.5 text-xs font-bold text-on-brand shadow-md transition-all hover:bg-finora-700 active:scale-95"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Qayta yuklash</span>

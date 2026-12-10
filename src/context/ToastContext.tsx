@@ -99,7 +99,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold leading-snug">{item.title}</p>
                 {item.message && (
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500 dark:text-slate-400">
                     {item.message}
                   </p>
                 )}

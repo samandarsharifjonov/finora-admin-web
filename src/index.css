@@ -3,10 +3,80 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --finora-50: 238 246 241;
+    --finora-100: 216 234 222;
+    --finora-200: 179 213 192;
+    --finora-300: 131 186 153;
+    --finora-400: 27 101 70;
+    --finora-500: 20 82 57;
+    --finora-600: 27 101 70;
+    --finora-700: 15 63 45;
+    --finora-800: 15 63 45;
+    --finora-900: 11 44 32;
+    --finora-950: 7 29 21;
+    --on-brand: 255 255 255;
+    --sidebar-bg: 11 44 32;
+    --sidebar-text: 185 205 194;
+    --sidebar-active: 22 67 49;
+    --sidebar-border: 29 72 55;
+    --slate-400: 103 117 110;
+    --slate-500: 85 99 92;
+    --chart-1: #1f7a55;
+    --chart-2: #3b7fd0;
+    --chart-3: #b7791f;
+    --chart-4: #8a5cc2;
+    --chart-5: #c9563f;
+    --chart-axis: #55635c;
+    --chart-grid: #dfe6e1;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --finora-50: 246 253 240;
+    --finora-100: 236 250 224;
+    --finora-200: 218 246 195;
+    --finora-300: 193 238 158;
+    --finora-400: 167 230 114;
+    --finora-500: 146 223 79;
+    --finora-600: 167 230 114;
+    --finora-700: 193 238 158;
+    --finora-800: 167 230 114;
+    --finora-900: 56 99 23;
+    --finora-950: 27 56 7;
+    --on-brand: 7 29 21;
+    --sidebar-bg: 11 18 15;
+    --sidebar-text: 163 177 170;
+    --sidebar-active: 31 42 37;
+    --sidebar-border: 43 56 50;
+    --slate-400: 163 177 170;
+    --slate-500: 138 152 145;
+    --chart-1: #5fae3a;
+    --chart-2: #4a8fe0;
+    --chart-3: #bd8526;
+    --chart-4: #9a72d6;
+    --chart-5: #d9674f;
+    --chart-axis: #a3b1aa;
+    --chart-grid: #2b3832;
+  }
+
+  input[type='checkbox'] {
+    accent-color: rgb(var(--finora-500));
+  }
+
   body {
     @apply bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-slate-100 antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* One icon voice: lucide at a 1.75 stroke */
+.lucide {
+  stroke-width: 1.75;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--finora-500));
+  outline-offset: 2px;
 }
 
 @layer utilities {
@@ -56,22 +126,23 @@
   background-size: 24px 24px;
 }
 
+.dark .bg-dot-pattern-light,
 .bg-dot-pattern-dark {
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .bg-chat-wallpaper {
-  background-color: #f4f7f5;
+  background-color: #f1f5f2;
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(146, 223, 79, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(112, 196, 40, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 15% 20%, rgba(20, 82, 57, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(20, 82, 57, 0.05) 0%, transparent 45%),
     url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2364748b' stroke-width='1.2' stroke-opacity='0.09'%3E%3Cpath d='M20 28c0-4.4 3.6-8 8-8h14c4.4 0 8 3.6 8 8v6c0 4.4-3.6 8-8 8h-6l-6 5v-5h-2c-4.4 0-8-3.6-8-8v-6z'/%3E%3Crect x='74' y='18' width='24' height='18' rx='4'/%3E%3Cpath d='M74 24h24'/%3E%3Ccircle cx='30' cy='82' r='10'/%3E%3Cpath d='M27 82l2 2 4-4'/%3E%3Cpath d='M80 76l8-8 8 8-8 8z'/%3E%3Ccircle cx='58' cy='54' r='2' fill='%2364748b' fill-opacity='0.09'/%3E%3Ccircle cx='104' cy='56' r='1.5' fill='%2364748b' fill-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 120px 120px;
 }
 
 .dark .bg-chat-wallpaper {
-  background-color: #181a20;
+  background-color: #0f1613;
   background-image:
     radial-gradient(circle at 15% 20%, rgba(146, 223, 79, 0.06) 0%, transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(112, 196, 40, 0.05) 0%, transparent 45%),

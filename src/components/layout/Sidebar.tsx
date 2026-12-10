@@ -155,7 +155,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex shrink-0 flex-col border-r border-slate-200/90 bg-white transition-all duration-200 ease-in-out dark:border-dark-border dark:bg-dark-card lg:static lg:h-full lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 flex shrink-0 flex-col border-r border-sidebar-border bg-sidebar-bg text-sidebar-text transition-all duration-200 ease-in-out lg:static lg:h-full lg:translate-x-0',
           collapsed ? 'lg:w-[76px] w-64' : 'w-64',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
@@ -163,7 +163,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Brand header */}
         <div
           className={cn(
-            'flex h-16 items-center border-b border-slate-200/80 dark:border-dark-border',
+            'flex h-16 items-center border-b border-sidebar-border',
             collapsed ? 'justify-between px-4 lg:justify-center lg:px-2' : 'justify-between px-4'
           )}
         >
@@ -171,24 +171,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <img
               src={logoUrl}
               alt="Finora"
-              className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/80 object-cover shadow-2xs dark:border-dark-border"
+              className="h-9 w-9 shrink-0 rounded-xl border border-white/10 object-cover"
             />
             <div className={cn('min-w-0', collapsed && 'lg:hidden')}>
               <div className="flex items-center gap-1.5">
-                <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                <span className="text-base font-bold tracking-tight text-white">
                   Finora
                 </span>
-                <span className="rounded-md border border-finora-500/30 bg-finora-500/15 px-1.5 py-0.5 text-[9px] font-black tracking-wide text-finora-700 dark:text-finora-400">
+                <span className="rounded-md bg-lime/15 px-1.5 py-0.5 text-[11px] font-bold text-lime">
                   ADMIN
                 </span>
               </div>
-              <p className="truncate text-[10.5px] text-slate-400">Boshqaruv markazi</p>
+              <p className="truncate text-[12px] text-sidebar-text">Boshqaruv markazi</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
+            className="rounded-lg p-1.5 text-sidebar-text hover:bg-sidebar-active hover:text-white lg:hidden"
             aria-label="Menyuni yopish"
           >
             <X className="h-5 w-5" />
@@ -199,7 +199,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={onToggleCollapse}
               title="Menyuni yig'ish"
-              className="hidden rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-dark-cardSecondary dark:hover:text-slate-200 lg:inline-flex"
+              className="hidden rounded-lg p-1.5 text-sidebar-text transition-colors hover:bg-sidebar-active hover:text-white lg:inline-flex"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -212,7 +212,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div key={group.title} className="space-y-1">
               <div
                 className={cn(
-                  'px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500',
+                  'px-3 pb-1 text-[12px] font-medium text-sidebar-text/80',
                   collapsed && 'lg:hidden'
                 )}
               >
@@ -229,23 +229,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     title={collapsed ? item.label : undefined}
                     className={({ isActive }) =>
                       cn(
-                        'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-150',
+                        'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-lime',
                         collapsed && 'lg:justify-center lg:px-0',
                         isActive
-                          ? 'bg-finora-500 text-slate-950 font-bold shadow-sm shadow-finora-500/25'
-                          : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-cardSecondary dark:hover:text-slate-100'
+                          ? 'bg-sidebar-active text-white'
+                          : 'text-sidebar-text hover:bg-sidebar-active/60 hover:text-white'
                       )
                     }
                   >
-                    <Icon className="h-4 w-4 shrink-0" />
+                    <Icon className="h-[18px] w-[18px] shrink-0 group-aria-[current=page]:text-lime" />
                     <span className={cn('flex-1 truncate', collapsed && 'lg:hidden')}>
                       {item.label}
                     </span>
                     {item.badge !== undefined && item.badge > 0 && (
                       <span
                         className={cn(
-                          'rounded-full bg-rose-500 px-1.5 py-0.5 text-[9.5px] font-black leading-none text-white shadow-xs',
-                          collapsed && 'lg:absolute lg:right-1.5 lg:top-1.5 lg:px-1 lg:text-[8px]'
+                          'rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] font-black leading-none text-white shadow-xs',
+                          collapsed && 'lg:absolute lg:right-1.5 lg:top-1.5 lg:px-1 lg:text-[10px]'
                         )}
                       >
                         {item.badge}
@@ -260,12 +260,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Expand button when collapsed */}
         {onToggleCollapse && collapsed && (
-          <div className="hidden justify-center border-t border-slate-200/80 py-2.5 dark:border-dark-border lg:flex">
+          <div className="hidden justify-center border-t border-sidebar-border py-2.5 lg:flex">
             <button
               type="button"
               onClick={onToggleCollapse}
               title="Menyuni kengaytirish"
-              className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-dark-cardSecondary dark:hover:text-slate-200"
+              className="rounded-xl p-2 text-sidebar-text transition-colors hover:bg-sidebar-active hover:text-white"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -274,10 +274,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* User preview footer */}
         {user && (
-          <div className="border-t border-slate-200/80 p-3 dark:border-dark-border space-y-2">
+          <div className="border-t border-sidebar-border p-3 space-y-2">
             <div
               className={cn(
-                'flex items-center gap-3 rounded-xl border border-slate-200/70 bg-slate-50/80 p-2 dark:border-dark-border/60 dark:bg-dark-cardSecondary/80',
+                'flex items-center gap-3 rounded-xl p-2',
                 collapsed && 'lg:justify-center lg:p-1.5'
               )}
             >
@@ -286,16 +286,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 name={user.full_name}
                 email={user.email}
                 size="md"
+                className="border-white/10 bg-sidebar-active text-lime dark:bg-sidebar-active dark:text-lime"
               />
               <div className={cn('min-w-0 flex-1', collapsed && 'lg:hidden')}>
                 <p
-                  className="truncate text-xs font-bold text-slate-900 dark:text-white"
+                  className="truncate text-xs font-semibold text-white"
                   title={user.full_name || 'Admin'}
                 >
                   {user.full_name || 'Admin'}
                 </p>
                 <p
-                  className="truncate text-[10.5px] text-slate-500 dark:text-slate-400"
+                  className="truncate text-[12px] text-sidebar-text"
                   title={user.email}
                 >
                   {user.email}
@@ -310,7 +311,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }}
               title="Tizimdan chiqish"
               className={cn(
-                'flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200/90 bg-rose-50/80 px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-950/30 dark:text-rose-400 dark:hover:bg-rose-950/60',
+                'flex w-full items-center justify-center gap-2 rounded-xl border border-sidebar-border px-3 py-2 text-xs font-medium text-sidebar-text transition-colors hover:bg-sidebar-active hover:text-white',
                 collapsed && 'lg:px-0'
               )}
             >

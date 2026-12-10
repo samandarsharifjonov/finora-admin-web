@@ -52,14 +52,14 @@ export const QuickRepliesModal: React.FC<QuickRepliesModalProps> = ({
       >
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-dark-border">
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-finora-500/15 p-1.5 text-finora-600 dark:text-finora-400">
+            <div className="rounded-lg bg-finora-50 dark:bg-finora-500/15 p-1.5 text-finora-600 dark:text-finora-400">
               <Sparkles className="h-4 w-4" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Tezkor javob shablonlari
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 1 ta bosish orqali xabarni chat maydoniga joylang
               </p>
             </div>
@@ -89,7 +89,7 @@ export const QuickRepliesModal: React.FC<QuickRepliesModalProps> = ({
                   {item.title}
                 </span>
               </div>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-[12px] leading-relaxed text-slate-600 dark:text-slate-300">
                 "{item.text}"
               </p>
             </button>

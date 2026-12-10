@@ -365,7 +365,7 @@ export const AutoLockOverlay: React.FC = () => {
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 backdrop-blur-3xl p-4 select-none animate-in fade-in duration-300">
       <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl dark:border-dark-border dark:bg-dark-card/95 sm:p-8 text-center">
         {/* Lock icon */}
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-finora-500/15 border border-finora-500/30 text-finora-600 dark:text-finora-400">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-finora-50 dark:bg-finora-500/15 border border-finora-200 dark:border-finora-500/30 text-finora-600 dark:text-finora-400">
           <Lock className="h-7 w-7" />
         </div>
 
@@ -386,19 +386,19 @@ export const AutoLockOverlay: React.FC = () => {
                   {user.full_name || user.email}
                 </span>
                 {user.is_super_admin && (
-                  <span className="rounded-full border border-finora-500/30 bg-finora-500/15 px-1.5 py-0.2 text-[9.5px] font-black text-finora-700 dark:text-finora-400">
+                  <span className="rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-1.5 py-0.2 text-[11px] font-black text-finora-700 dark:text-finora-400">
                     SUPER ADMIN
                   </span>
                 )}
               </div>
-              <div className="truncate text-[10.5px] text-slate-400">{user.email}</div>
+              <div className="truncate text-[11px] text-slate-400">{user.email}</div>
             </div>
           </div>
         )}
 
         {/* Super Admin Lock Badge */}
         {user?.is_super_admin && (
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-finora-500/30 bg-finora-500/15 px-3 py-1 text-[11px] font-bold text-finora-800 dark:text-finora-300">
+          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-3 py-1 text-[12px] font-bold text-finora-800 dark:text-finora-300">
             <ShieldAlert className="h-3.5 w-3.5 text-finora-600 dark:text-finora-400" />
             <span>Faqat Super Admin ochishi mumkin</span>
           </div>
@@ -406,7 +406,7 @@ export const AutoLockOverlay: React.FC = () => {
 
         {/* Real-time Security Alert Banner */}
         {securityAlert && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-left text-[11px] font-semibold text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200 animate-in fade-in">
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-left text-[12px] font-semibold text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200 animate-in fade-in">
             <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
             <p className="flex-1">{securityAlert}</p>
           </div>
@@ -433,7 +433,7 @@ export const AutoLockOverlay: React.FC = () => {
 
             {/* Security note */}
             {!isExpired && user?.is_super_admin && (
-              <p className="text-[10px] text-slate-400 dark:text-slate-500">
+              <p className="text-[11px] text-slate-400 dark:text-slate-500">
                 Oddiy adminlar skaner qilganda kirish avtomatik ravishda rad etiladi
               </p>
             )}
@@ -455,7 +455,7 @@ export const AutoLockOverlay: React.FC = () => {
                   <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   <span>Xavfsizlik blokirovkasi</span>
                 </div>
-                <p className="text-[11px] opacity-90 mt-1">
+                <p className="text-[12px] opacity-90 mt-1">
                   Ko'p marta xato kiritildi. Qayta urinish: <strong>{cooldownSeconds} soniya</strong>
                 </p>
               </div>
@@ -466,7 +466,7 @@ export const AutoLockOverlay: React.FC = () => {
             ) : null}
 
             <div>
-              <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <label className="text-[12px] font-semibold text-slate-600 dark:text-slate-300">
                 Admin paroli
               </label>
               <input
@@ -484,7 +484,7 @@ export const AutoLockOverlay: React.FC = () => {
             <button
               type="submit"
               disabled={isUnlocking || cooldownSeconds > 0}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-finora-500 py-2.5 text-xs font-bold text-slate-950 shadow-sm hover:bg-finora-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-finora-500 py-2.5 text-xs font-bold text-on-brand shadow-sm hover:bg-finora-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isUnlocking ? 'Tekshirilmoqda...' : cooldownSeconds > 0 ? `Qayta urinish: ${cooldownSeconds}s` : 'Ekranni ochish'}
             </button>

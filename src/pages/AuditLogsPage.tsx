@@ -110,7 +110,7 @@ const ACTION_META: Record<string, ActionMeta> = {
   'app_update.save': {
     label: 'Ilova versiya',
     badgeClass:
-      'bg-finora-500/15 text-finora-800 border-finora-500/30 dark:text-finora-300',
+      'bg-finora-50 dark:bg-finora-500/15 text-finora-800 border-finora-200 dark:border-finora-500/30 dark:text-finora-300',
     dotClass: 'bg-finora-500',
   },
   'terms.upload': {
@@ -366,11 +366,11 @@ export const AuditLogsPage: React.FC = () => {
                   <h1 className="truncate text-base font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-lg">
                     {adminDisplayName}
                   </h1>
-                  <span className="shrink-0 rounded-full border border-finora-500/30 bg-finora-500/15 px-2 py-0.5 text-[10px] font-bold tabular-nums text-finora-800 dark:text-finora-300">
+                  <span className="shrink-0 rounded-full border border-finora-200 dark:border-finora-500/30 bg-finora-50 dark:bg-finora-500/15 px-2 py-0.5 text-[11px] font-bold tabular-nums text-finora-800 dark:text-finora-300">
                     {total} ta amal
                   </span>
                 </div>
-                <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="truncate text-[12px] text-slate-500 dark:text-slate-400">
                   {selectedAdmin.email}
                 </p>
               </div>
@@ -401,7 +401,7 @@ export const AuditLogsPage: React.FC = () => {
                 }}
                 className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                   actionGroup === tab.id
-                    ? 'bg-finora-500 text-slate-950 shadow-2xs'
+                    ? 'bg-finora-500 text-on-brand shadow-2xs'
                     : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-cardSecondary dark:hover:text-white'
                 }`}
               >
@@ -447,7 +447,7 @@ export const AuditLogsPage: React.FC = () => {
               <p className="mt-3 text-xs font-bold text-slate-700 dark:text-slate-300">
                 Ushbu admin bo‘yicha harakatlar topilmadi
               </p>
-              <p className="mt-1 max-w-xs text-[11px] text-slate-400">
+              <p className="mt-1 max-w-xs text-[12px] text-slate-400">
                 Tanlangan davr yoki filtr bo‘yicha hech qanday amal qayd etilmagan.
               </p>
             </div>
@@ -474,7 +474,7 @@ export const AuditLogsPage: React.FC = () => {
                       <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 transition-colors hover:border-slate-300/90 hover:bg-slate-50 dark:border-dark-border/80 dark:bg-dark-cardSecondary/35 dark:hover:bg-dark-cardSecondary/60">
                         {/* Dashed Arrow Flow Diagram: [Admin] ┄┄▶ [Amal] ┄┄▶ [Nishon] */}
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                          <span className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-bold text-slate-800 shadow-2xs dark:border-dark-border dark:bg-dark-card dark:text-slate-200">
+                          <span className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 text-[12px] font-bold text-slate-800 shadow-2xs dark:border-dark-border dark:bg-dark-card dark:text-slate-200">
                             {selectedAdmin.full_name || selectedAdmin.email.split('@')[0]}
                           </span>
 
@@ -484,7 +484,7 @@ export const AuditLogsPage: React.FC = () => {
                           </span>
 
                           <span
-                            className={`inline-flex items-center rounded-lg border px-2.5 py-0.5 text-[11px] font-bold ${meta.badgeClass}`}
+                            className={`inline-flex items-center rounded-lg border px-2.5 py-0.5 text-[12px] font-bold ${meta.badgeClass}`}
                           >
                             {meta.label}
                           </span>
@@ -494,7 +494,7 @@ export const AuditLogsPage: React.FC = () => {
                             <ArrowRight className="h-3.5 w-3.5 -ml-1" />
                           </span>
 
-                          <span className="inline-flex items-center rounded-lg border border-slate-200/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 shadow-2xs dark:border-dark-border dark:bg-dark-card/90 dark:text-slate-300">
+                          <span className="inline-flex items-center rounded-lg border border-slate-200/80 bg-white/90 px-2.5 py-0.5 text-[12px] font-semibold text-slate-700 shadow-2xs dark:border-dark-border dark:bg-dark-card/90 dark:text-slate-300">
                             {targetNode}
                           </span>
                         </div>
@@ -505,7 +505,7 @@ export const AuditLogsPage: React.FC = () => {
                         </p>
 
                         {/* Meta Footer */}
-                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-400">
                           <div className="flex items-center gap-3">
                             <span className="inline-flex items-center gap-1 tabular-nums">
                               <Clock className="h-3 w-3" />
@@ -520,7 +520,7 @@ export const AuditLogsPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setExpandedId(isExpanded ? null : item.id)}
-                              className="inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 hover:bg-slate-100 dark:border-dark-border dark:bg-dark-card dark:text-slate-300 dark:hover:bg-dark-cardSecondary"
+                              className="inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 dark:border-dark-border dark:bg-dark-card dark:text-slate-300 dark:hover:bg-dark-cardSecondary"
                             >
                               <span>Tafsilot</span>
                               {isExpanded ? (
@@ -534,7 +534,7 @@ export const AuditLogsPage: React.FC = () => {
 
                         {/* Expandable Details */}
                         {hasDetails && isExpanded && (
-                          <div className="mt-2.5 flex flex-wrap gap-2 border-t border-slate-200/70 pt-2.5 text-[11px] dark:border-dark-border/60">
+                          <div className="mt-2.5 flex flex-wrap gap-2 border-t border-slate-200/70 pt-2.5 text-[12px] dark:border-dark-border/60">
                             {formattedDetails.map(d => (
                               <div
                                 key={d.key}
@@ -611,7 +611,7 @@ export const AuditLogsPage: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               Adminlar harakati
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[12px] font-bold text-amber-700 dark:text-amber-400">
               <ShieldCheck className="h-3 w-3" />
               Super Admin
             </span>
@@ -686,7 +686,7 @@ export const AuditLogsPage: React.FC = () => {
             <p className="mt-3 text-xs font-bold text-slate-700 dark:text-slate-300">
               Oddiy adminlar topilmadi
             </p>
-            <p className="mt-1 max-w-xs text-[11px] text-slate-400">
+            <p className="mt-1 max-w-xs text-[12px] text-slate-400">
               Hozircha tayinlangan oddiy adminlar mavjud emas yoki qidiruvga mos kelmadi.
             </p>
           </div>
@@ -711,20 +711,20 @@ export const AuditLogsPage: React.FC = () => {
                       <span className="truncate text-xs font-bold text-slate-900 dark:text-white sm:text-sm">
                         {admin.full_name || 'Admin'}
                       </span>
-                      <span className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-600 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
+                      <span className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-600 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
                         ADMIN
                       </span>
                     </div>
-                    <p className="truncate text-[11px] text-slate-400">{admin.email}</p>
+                    <p className="truncate text-[12px] text-slate-400">{admin.email}</p>
                   </div>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-3">
                   <div className="text-right">
-                    <span className="inline-flex items-center rounded-lg border border-finora-500/25 bg-finora-500/10 px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-finora-800 dark:text-finora-300">
+                    <span className="inline-flex items-center rounded-lg border border-finora-500/25 bg-finora-50 dark:bg-finora-500/15 px-2.5 py-1 text-[12px] font-extrabold tabular-nums text-finora-800 dark:text-finora-300">
                       {admin.total_actions} ta amal
                     </span>
-                    <p className="mt-1 text-[10.5px] tabular-nums text-slate-400">
+                    <p className="mt-1 text-[11px] tabular-nums text-slate-400">
                       {admin.last_action_at ? formatDate(admin.last_action_at) : "Hali amal yo'q"}
                     </p>
                   </div>

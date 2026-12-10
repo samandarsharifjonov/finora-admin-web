@@ -235,7 +235,7 @@ export const BroadcastPage: React.FC = () => {
         <div className="lg:col-span-5">
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-dark-border dark:bg-dark-card">
             <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3.5 dark:border-dark-border">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-finora-500/15 text-finora-700 dark:text-finora-400">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-finora-50 dark:bg-finora-500/15 text-finora-700 dark:text-finora-400">
                 <Send className="h-4 w-4" />
               </div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -292,7 +292,7 @@ export const BroadcastPage: React.FC = () => {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingImage}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-finora-600 hover:text-finora-700 dark:text-finora-400"
+                    className="inline-flex items-center gap-1 text-[12px] font-bold text-finora-600 hover:text-finora-700 dark:text-finora-400"
                   >
                     <Plus className="h-3 w-3" />
                     <span>{isUploadingImage ? 'Yuklanmoqda...' : 'Rasm yuklash'}</span>
@@ -372,7 +372,7 @@ export const BroadcastPage: React.FC = () => {
                     className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2 pl-9 pr-3 text-xs text-slate-900 outline-none transition-all focus:border-finora-500 focus:bg-white focus:ring-4 focus:ring-finora-500/10 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-white"
                   />
                 </div>
-                <p className="mt-1 text-[10.5px] text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400">
                   Bo‘sh qoldirilsa darhol yuboriladi
                 </p>
               </div>
@@ -380,7 +380,7 @@ export const BroadcastPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || isUploadingImage}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-finora-500 py-2.5 text-xs font-bold text-slate-950 shadow-sm shadow-finora-500/20 transition-all hover:bg-finora-400 active:scale-[0.99] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-finora-500 py-2.5 text-xs font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400 active:scale-[0.99] disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>
@@ -404,7 +404,7 @@ export const BroadcastPage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Xabarlar tarixi
                 </h2>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-bold tabular-nums text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-300">
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold tabular-nums text-slate-600 dark:bg-dark-cardSecondary dark:text-slate-300">
                   {filteredBroadcasts.length}
                 </span>
               </div>
@@ -413,7 +413,7 @@ export const BroadcastPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setConfirmClearAll(true)}
-                  className="inline-flex items-center gap-1 self-start rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-600 transition-colors hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-400 sm:self-auto"
+                  className="inline-flex items-center gap-1 self-start rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[12px] font-semibold text-rose-600 transition-colors hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-400 sm:self-auto"
                 >
                   <Trash2 className="h-3 w-3" />
                   <span>Tozalash</span>
@@ -430,7 +430,7 @@ export const BroadcastPage: React.FC = () => {
                   onClick={() => setHistoryFilter(tab.id)}
                   className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
                     historyFilter === tab.id
-                      ? 'bg-finora-500 text-slate-950 shadow-2xs'
+                      ? 'bg-finora-500 text-on-brand shadow-2xs'
                       : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-dark-cardSecondary dark:hover:text-white'
                   }`}
                 >
@@ -454,7 +454,7 @@ export const BroadcastPage: React.FC = () => {
                   <p className="mt-3 text-xs font-bold text-slate-700 dark:text-slate-300">
                     Xabarlar topilmadi
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-[12px] text-slate-400">
                     Yuborilgan yoki rejalashtirilgan xabarlar shu yerda ko‘rinadi
                   </p>
                 </div>
@@ -473,7 +473,7 @@ export const BroadcastPage: React.FC = () => {
                               {b.title}
                             </h4>
                             <span
-                              className={`rounded-md px-2 py-0.5 text-[9.5px] font-bold ${
+                              className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
                                 b.status === 'sent'
                                   ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400'
                                   : b.status === 'scheduled' || b.status === 'pending'
@@ -504,14 +504,14 @@ export const BroadcastPage: React.FC = () => {
                                 />
                               ))}
                               {imgs.length > 3 && (
-                                <span className="text-[10px] font-semibold text-slate-400">
+                                <span className="text-[11px] font-semibold text-slate-400">
                                   +{imgs.length - 3} ta
                                 </span>
                               )}
                             </div>
                           )}
 
-                          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-[11px] tabular-nums text-slate-400">
+                          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-[12px] tabular-nums text-slate-400">
                             <span className="inline-flex items-center gap-1">
                               <Clock className="h-3 w-3" />
                               {formatDate(b.sent_at || b.scheduled_at || b.created_at)}

@@ -14,7 +14,7 @@ export const NotFoundPage: React.FC = () => {
       </p>
       <Link
         to="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-finora-700"
+        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-on-brand shadow-md hover:bg-finora-700"
       >
         <ArrowLeft className="h-4 w-4" /> Bosh sahifaga qaytish
       </Link>

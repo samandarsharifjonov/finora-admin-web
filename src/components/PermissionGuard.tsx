@@ -58,7 +58,7 @@ const AccessDeniedView: React.FC<{ reason: string }> = ({ reason }) => {
       </p>
       <Link
         to="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-finora-700 transition"
+        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-sm font-semibold text-on-brand shadow-sm hover:bg-finora-700 transition"
       >
         <ArrowLeft className="h-4 w-4" />
         Bosh sahifaga qaytish

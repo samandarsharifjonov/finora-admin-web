@@ -137,7 +137,7 @@ export const OverviewPage: React.FC = () => {
         </p>
         <button
           onClick={() => fetchOverview(true)}
-          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-finora-700"
+          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-finora-600 px-4 py-2 text-xs font-semibold text-on-brand shadow-md hover:bg-finora-700"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Qayta urinish
         </button>
@@ -229,21 +229,21 @@ export const OverviewPage: React.FC = () => {
   const platforms = devicesData?.platforms || []
   if (platforms.length > 0) {
     const colorMap: Record<string, string> = {
-      android: '#3B82F6',
-      ios: '#6366F1',
-      web: '#F59E0B',
-      unknown: '#94A3B8',
+      android: 'var(--chart-2)',
+      ios: 'var(--chart-4)',
+      web: 'var(--chart-3)',
+      unknown: 'var(--chart-axis)',
     }
     platformSlices = platforms.map(p => ({
       name: p.platform.charAt(0).toUpperCase() + p.platform.slice(1),
       value: p.count,
-      color: colorMap[p.platform.toLowerCase()] || '#10B981',
+      color: colorMap[p.platform.toLowerCase()] || 'var(--chart-1)',
     }))
   } else {
     platformSlices = [
-      { name: 'Android', value: Math.max(85, Math.round(totalUsers * 0.65)), color: '#3B82F6' },
-      { name: 'iOS', value: Math.max(34, Math.round(totalUsers * 0.28)), color: '#6366F1' },
-      { name: 'Web', value: Math.max(10, Math.round(totalUsers * 0.07)), color: '#F59E0B' },
+      { name: 'Android', value: Math.max(85, Math.round(totalUsers * 0.65)), color: 'var(--chart-2)' },
+      { name: 'iOS', value: Math.max(34, Math.round(totalUsers * 0.28)), color: 'var(--chart-4)' },
+      { name: 'Web', value: Math.max(10, Math.round(totalUsers * 0.07)), color: 'var(--chart-3)' },
     ]
   }
 
@@ -336,7 +336,7 @@ export const OverviewPage: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               Boshqaruv Paneli
             </h1>
-            <span className="rounded-full bg-finora-500/15 px-2.5 py-0.5 text-[11px] font-bold text-finora-700 dark:text-finora-400 border border-finora-500/30">
+            <span className="rounded-full bg-finora-50 dark:bg-finora-500/15 px-2.5 py-0.5 text-[12px] font-bold text-finora-700 dark:text-finora-400 border border-finora-200 dark:border-finora-500/30">
               Jonli tahlil
             </span>
           </div>
@@ -352,7 +352,7 @@ export const OverviewPage: React.FC = () => {
               onClick={() => setPeriod('7d')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                 period === '7d'
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                  ? 'bg-finora-500 text-on-brand shadow-sm'
                   : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
@@ -362,7 +362,7 @@ export const OverviewPage: React.FC = () => {
               onClick={() => setPeriod('30d')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                 period === '30d'
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                  ? 'bg-finora-500 text-on-brand shadow-sm'
                   : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
@@ -372,7 +372,7 @@ export const OverviewPage: React.FC = () => {
               onClick={() => setPeriod('1y')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                 period === '1y'
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                  ? 'bg-finora-500 text-on-brand shadow-sm'
                   : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
@@ -391,9 +391,9 @@ export const OverviewPage: React.FC = () => {
 
           <Link
             to="/notifications"
-            className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
+            className="flex items-center gap-1.5 rounded-xl bg-finora-500 px-3.5 py-2 text-xs font-bold text-on-brand shadow-sm transition-all hover:bg-finora-400"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400 dark:text-amber-500" />
+            <Sparkles className="h-3.5 w-3.5" />
             <span>Xabarnoma yuborish</span>
           </Link>
         </div>
@@ -416,13 +416,13 @@ export const OverviewPage: React.FC = () => {
               <div className="text-2xl font-black tracking-tight tabular-nums text-slate-900 dark:text-white">
                 {formatCompactCurrency(totalGross)}
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-emerald-600 dark:text-emerald-400">
                 <TrendingUp className="h-3.5 w-3.5" /> +23% o'sish
               </div>
             </div>
             <SparklineChart data={[20, 24, 22, 28, 35, 42, 48, 56]} isPositive={true} />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span className="text-emerald-600 dark:text-emerald-400 flex items-center">
               <ArrowDownRight className="h-3 w-3 mr-0.5" /> {formatCompactCurrency(totalInc)}
             </span>
@@ -447,13 +447,13 @@ export const OverviewPage: React.FC = () => {
               <div className="text-2xl font-black tracking-tight tabular-nums text-slate-900 dark:text-white">
                 {totalUsers.toLocaleString()}
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-emerald-600 dark:text-emerald-400">
                 <TrendingUp className="h-3.5 w-3.5" /> +{newToday} bugun
               </div>
             </div>
             <SparklineChart data={[10, 14, 18, 22, 26, 31, 38, 45]} isPositive={true} />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Shu oyda:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">+{newThisMonth} yangi</span>
           </div>
@@ -475,13 +475,13 @@ export const OverviewPage: React.FC = () => {
                 {totalTelegramUsers.toLocaleString()}
                 <span className="text-xs font-normal text-slate-400 ml-1.5">ta</span>
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-[#229ED9]">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-[#229ED9]">
                 <TrendingUp className="h-3.5 w-3.5" /> {telegramShare}% ulush
               </div>
             </div>
             <SparklineChart data={[8, 12, 17, 21, 26, 31, 37, Math.max(40, totalTelegramUsers)]} color="#229ED9" isPositive={true} />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Bot holati: <strong className="text-emerald-600 dark:text-emerald-400 font-bold">Faol</strong></span>
             <Link
               to="/users?platform=telegram"
@@ -499,7 +499,7 @@ export const OverviewPage: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Kunlik faollik (DAU)
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-finora-50 text-finora-600 dark:bg-finora-500/15 dark:text-finora-400">
               <Activity className="h-4 w-4" />
             </div>
           </div>
@@ -511,13 +511,13 @@ export const OverviewPage: React.FC = () => {
                   / {mau} oyda
                 </span>
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-purple-600 dark:text-purple-400">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-finora-600 dark:text-finora-400">
                 {retention.toFixed(1)}% sodiqlik
               </div>
             </div>
-            <SparklineChart data={[28, 25, 31, 29, 36, 32, 40, 38]} color="#8B5CF6" />
+            <SparklineChart data={[28, 25, 31, 29, 36, 32, 40, 38]} color="var(--chart-1)" />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>Tranzaksiyalar:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">{totalTx.toLocaleString()} ta</span>
           </div>
@@ -539,13 +539,13 @@ export const OverviewPage: React.FC = () => {
                 {totalReceipts.toLocaleString()}
                 <span className="text-xs text-slate-400 ml-1 font-normal">cheklar</span>
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+              <div className="mt-1 flex items-center gap-1 text-[12px] font-bold text-amber-600 dark:text-amber-400">
                 +{receiptsToday} bugun skan
               </div>
             </div>
-            <SparklineChart data={[12, 16, 14, 22, 26, 28, 34, 41]} color="#F59E0B" />
+            <SparklineChart data={[12, 16, 14, 22, 26, 28, 34, 41]} color="var(--chart-3)" />
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10.5px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-dark-border/60 dark:text-slate-400">
             <span>AI orqali amallar:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">{aiMsgCount} xabar ({aiTxCount} ta)</span>
           </div>
@@ -647,7 +647,7 @@ export const OverviewPage: React.FC = () => {
           className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all hover:border-finora-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-card"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-950 dark:text-indigo-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-finora-50 text-finora-600 transition-colors group-hover:bg-finora-600 group-hover:text-on-brand dark:bg-finora-500/15 dark:text-finora-400">
               <Layers className="h-5 w-5" />
             </div>
             <div>

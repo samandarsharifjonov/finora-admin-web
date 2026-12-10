@@ -84,7 +84,7 @@ export const SupportPage: React.FC = () => {
           ) : (
             <div className="flex h-full flex-col items-center justify-center p-6 text-center bg-slate-50/40 dark:bg-dark-card/40">
               <div className="relative mb-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-finora-500/15 text-finora-600 dark:text-finora-400 border border-finora-500/30 shadow-inner">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-finora-50 dark:bg-finora-500/15 text-finora-600 dark:text-finora-400 border border-finora-200 dark:border-finora-500/30 shadow-inner">
                   <Headphones className="h-8 w-8" />
                 </div>
                 <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
@@ -102,18 +102,18 @@ export const SupportPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsBroadcastOpen(true)}
-                className="mt-4 flex items-center gap-2 rounded-xl bg-finora-600 hover:bg-finora-700 px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors"
+                className="mt-4 flex items-center gap-2 rounded-xl bg-finora-600 hover:bg-finora-700 px-4 py-2 text-xs font-bold text-on-brand shadow-xs transition-colors"
               >
                 <Megaphone className="h-4 w-4" />
                 <span>Barchaga umumiy xabar yuborish</span>
               </button>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                <div className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-2xs dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
+                <div className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-[12px] font-semibold text-slate-600 shadow-2xs dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
                   <MessageSquare className="h-3.5 w-3.5 text-finora-600" />
                   <span>Jami suhbatlar: {stats.totalChats}</span>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-2xs dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
+                <div className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-[12px] font-semibold text-slate-600 shadow-2xs dark:border-dark-border dark:bg-dark-cardSecondary dark:text-slate-300">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                   <span>Real-time himoya</span>
                 </div>

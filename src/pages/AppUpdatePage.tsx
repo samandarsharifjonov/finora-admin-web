@@ -126,7 +126,7 @@ export const AppUpdatePage: React.FC = () => {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-finora-500/10 text-finora-600 dark:bg-finora-500/20 dark:text-finora-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-finora-50 text-finora-600 dark:bg-finora-500/20 dark:text-finora-400">
               <Smartphone className="h-5 w-5" />
             </div>
             <div>
@@ -216,7 +216,7 @@ export const AppUpdatePage: React.FC = () => {
 
         {/* Card 3: Last updated */}
         <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-dark-border dark:bg-dark-card">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-finora-50 text-finora-600 dark:bg-finora-500/15 dark:text-finora-400">
             <Clock className="h-5 w-5" />
           </div>
           <div>
@@ -264,7 +264,7 @@ export const AppUpdatePage: React.FC = () => {
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm font-semibold text-slate-900 transition-colors focus:border-finora-500 focus:bg-white focus:outline-none dark:border-dark-border dark:bg-dark-cardSecondary dark:text-white dark:focus:border-finora-500"
                 />
               </div>
-              <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
+              <p className="mt-1 text-[12px] text-slate-400 dark:text-slate-500">
                 Masalan, agar ilova <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-700 dark:bg-dark-cardSecondary dark:text-slate-300">1.2.0+25</code> bo'lsa, uni <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-700 dark:bg-dark-cardSecondary dark:text-slate-300">1.2.0+26</code> qilib kiritsangiz, ilova yangi versiya chiqqanini aniqlaydi.
               </p>
             </div>
@@ -426,7 +426,7 @@ export const AppUpdatePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-finora-600 py-3 text-sm font-bold text-white shadow-md shadow-finora-600/20 transition-all hover:bg-finora-700 active:scale-[0.99] disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-finora-600 py-3 text-sm font-bold text-on-brand shadow-md transition-all hover:bg-finora-700 active:scale-[0.99] disabled:opacity-50"
               >
                 {saving ? (
                   <>

@@ -151,13 +151,13 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-4 dark:border-dark-border bg-slate-50/70 dark:bg-dark-cardSecondary/50">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-finora-500/15 text-finora-600 dark:text-finora-400 border border-finora-500/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-finora-50 dark:bg-finora-500/15 text-finora-600 dark:text-finora-400 border border-finora-200 dark:border-finora-500/30">
               <Megaphone className="h-5 w-5" />
             </div>
             <div>
               <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
                 Umumiy xabar yuborish
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                   Support Chat
                 </span>
               </h2>
@@ -245,7 +245,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                           <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                             {opt.title}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                          <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
                             {opt.desc}
                           </p>
                         </div>
@@ -263,7 +263,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                   </label>
                   {/* Quick templates */}
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-slate-400 font-medium">Shablon:</span>
+                    <span className="text-[11px] text-slate-400 font-medium">Shablon:</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -271,7 +271,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                           "Assalomu alaykum! Finora ilovasida yangi imkoniyatlar qo'shildi. Ilovani yangilab, qulayliklardan bahramand bo'ling! Savollaringiz bo'lsa, shu yerda yozishingiz mumkin."
                         )
                       }
-                      className="text-[11px] font-semibold text-finora-600 dark:text-finora-400 hover:underline"
+                      className="text-[12px] font-semibold text-finora-600 dark:text-finora-400 hover:underline"
                     >
                       Yangilik
                     </button>
@@ -283,7 +283,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                           "Hurmatli foydalanuvchi! Tizimda profilaktika ishlari rejalashtirilgan. Tez orada xizmatlar yanada tezkor ishlaydi. Noqulayliklar uchun uzr so'raymiz!"
                         )
                       }
-                      className="text-[11px] font-semibold text-finora-600 dark:text-finora-400 hover:underline"
+                      className="text-[12px] font-semibold text-finora-600 dark:text-finora-400 hover:underline"
                     >
                       Profilaktika
                     </button>
@@ -297,7 +297,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                   placeholder="Barcha foydalanuvchilarga yuboriladigan xabaringizni bu yerga yozing..."
                   className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-finora-500 focus:outline-hidden focus:ring-2 focus:ring-finora-500/20 dark:border-dark-border dark:bg-dark-cardSecondary dark:text-white"
                 />
-                <div className="flex justify-between items-center text-[10px] text-slate-400 mt-1">
+                <div className="flex justify-between items-center text-[11px] text-slate-400 mt-1">
                   <span>Foydalanuvchi ilovada aynan shu matnni o'qiydi</span>
                   <span>{text.length} ta belgi</span>
                 </div>
@@ -346,7 +346,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                       <span>{isUploading ? 'Yuklanmoqda...' : 'Rasm yuklash'}</span>
                     </button>
 
-                    <span className="text-[11px] text-slate-400">yoki URL:</span>
+                    <span className="text-[12px] text-slate-400">yoki URL:</span>
                     <input
                       type="url"
                       placeholder="https://... rasm havolasi"
@@ -368,11 +368,11 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
 
                   <div className="rounded-xl border border-slate-200 bg-slate-100/70 p-4 dark:border-dark-border dark:bg-dark-cardSecondary/60">
                     <div className="flex items-start gap-2.5 max-w-sm">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-finora-600 text-white text-[11px] font-black shrink-0 shadow-xs">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-finora-600 text-on-brand text-[12px] font-black shrink-0 shadow-xs">
                         F
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                           Finora Qo'llab-quvvatlash
                         </span>
                         <div className="rounded-2xl rounded-tl-xs bg-white dark:bg-dark-card p-3 shadow-sm border border-slate-200/80 dark:border-dark-border text-xs text-slate-800 dark:text-slate-100">
@@ -384,7 +384,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                             />
                           )}
                           <p className="whitespace-pre-wrap leading-relaxed">{text}</p>
-                          <div className="mt-1 flex items-center justify-end gap-1 text-[9px] text-slate-400">
+                          <div className="mt-1 flex items-center justify-end gap-1 text-[11px] text-slate-400">
                             <span>Hozir</span>
                             <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500" />
                           </div>
@@ -417,7 +417,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
             <button
               type="button"
               onClick={handleClose}
-              className="ml-auto flex items-center gap-2 rounded-xl bg-finora-600 px-5 py-2 text-xs font-bold text-white hover:bg-finora-700 transition-colors"
+              className="ml-auto flex items-center gap-2 rounded-xl bg-finora-600 px-5 py-2 text-xs font-bold text-on-brand hover:bg-finora-700 transition-colors"
             >
               Yopish
             </button>
@@ -467,7 +467,7 @@ export const BroadcastSupportModal: React.FC<BroadcastSupportModalProps> = ({
                   setShowConfirm(true)
                 }}
                 disabled={(!text.trim() && !mediaUrl) || isSending}
-                className="flex items-center gap-2 rounded-xl bg-finora-600 px-5 py-2 text-xs font-bold text-white hover:bg-finora-700 disabled:opacity-50 transition-colors shadow-xs"
+                className="flex items-center gap-2 rounded-xl bg-finora-600 px-5 py-2 text-xs font-bold text-on-brand hover:bg-finora-700 disabled:opacity-50 transition-colors shadow-xs"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Xabarni yuborish</span>

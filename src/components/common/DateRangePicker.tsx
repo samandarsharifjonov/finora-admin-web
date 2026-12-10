@@ -282,7 +282,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
           </div>
 
           {/* Quick presets */}
-          <div className="flex flex-wrap items-center gap-1.5 py-2.5 border-b border-slate-100 dark:border-dark-border/60 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5 py-2.5 border-b border-slate-100 dark:border-dark-border/60 text-[12px]">
             <button
               type="button"
               onClick={() => applyPreset('today')}
@@ -323,7 +323,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
           </div>
 
           {/* Weekday labels */}
-          <div className="grid grid-cols-7 pt-2 text-center text-[10px] font-bold text-slate-400 dark:text-slate-500">
+          <div className="grid grid-cols-7 pt-2 text-center text-[11px] font-bold text-slate-400 dark:text-slate-500">
             {WEEK_DAYS_UZ.map(d => (
               <div key={d} className="py-1">
                 {d}
@@ -340,7 +340,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
               const isSingleDay = minActive && maxActive && minActive === maxActive && isSelectedStart
               const isToday = d.dateStr === todayStr
 
-              let dayClasses = 'relative h-8 w-full flex items-center justify-center rounded-lg text-[11px] font-medium transition-colors select-none '
+              let dayClasses = 'relative h-8 w-full flex items-center justify-center rounded-lg text-[12px] font-medium transition-colors select-none '
 
               if (!d.isCurrentMonth) {
                 dayClasses += 'text-slate-300 dark:text-slate-600 '
@@ -349,11 +349,11 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
               }
 
               if (isSingleDay) {
-                dayClasses += 'bg-finora-600 text-white font-bold shadow-sm shadow-finora-500/30 dark:bg-finora-500 '
+                dayClasses += 'bg-finora-600 text-on-brand font-bold shadow-sm dark:bg-finora-500 '
               } else if (isSelectedStart) {
-                dayClasses += 'bg-finora-600 text-white font-bold rounded-r-none '
+                dayClasses += 'bg-finora-600 text-on-brand font-bold rounded-r-none '
               } else if (isSelectedEnd) {
-                dayClasses += 'bg-finora-600 text-white font-bold rounded-l-none '
+                dayClasses += 'bg-finora-600 text-on-brand font-bold rounded-l-none '
               } else if (isInRange) {
                 dayClasses += 'bg-finora-100 text-finora-900 rounded-none dark:bg-finora-950/60 dark:text-finora-200 '
               } else {
@@ -381,7 +381,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
           </div>
 
           {/* Bottom guidance tip */}
-          <div className="mt-3 rounded-xl bg-slate-50 p-2 text-[10px] text-slate-500 dark:bg-dark-cardSecondary dark:text-slate-400">
+          <div className="mt-3 rounded-xl bg-slate-50 p-2 text-[11px] text-slate-500 dark:bg-dark-cardSecondary dark:text-slate-400">
             <span className="font-bold text-finora-600 dark:text-finora-400">Maslahat:</span> Sanani{' '}
             <strong className="text-slate-700 dark:text-slate-200">2 marta ketma-ket</strong> yoki{' '}
             <strong className="text-slate-700 dark:text-slate-200">double-click</strong> qilsangiz, aynan o'sha kun tanlanadi.

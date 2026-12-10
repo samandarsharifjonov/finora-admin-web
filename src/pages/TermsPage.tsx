@@ -129,7 +129,7 @@ export const TermsPage: React.FC = () => {
                   <div className="font-bold text-xs text-slate-900 dark:text-white">
                     {terms.file_name || terms.filename || 'terms.pdf'}
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-[12px] text-slate-400">
                     Oxirgi yangilangan: {formatDate(terms.updated_at)}
                   </div>
                 </div>
@@ -140,7 +140,7 @@ export const TermsPage: React.FC = () => {
                   href={pdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-md shadow-finora-500/25 hover:bg-finora-600"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-finora-500 px-4 py-2 text-xs font-bold text-on-brand shadow-md hover:bg-finora-600"
                 >
                   <ExternalLink className="h-3.5 w-3.5" /> PDF ni ko'rish
                 </a>
@@ -175,7 +175,7 @@ export const TermsPage: React.FC = () => {
                 onChange={e => setSelectedFile(e.target.files?.[0] || null)}
                 className="text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-finora-50 file:text-finora-700 hover:file:bg-finora-100 dark:file:bg-finora-950 dark:file:text-finora-400"
               />
-              <p className="mt-2 text-[10px] text-slate-400">
+              <p className="mt-2 text-[11px] text-slate-400">
                 Faqat .pdf formatidagi fayllar qabul qilinadi (maks. 10 MB)
               </p>
             </div>
@@ -183,7 +183,7 @@ export const TermsPage: React.FC = () => {
             <button
               type="submit"
               disabled={!selectedFile || uploading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-finora-500 py-2.5 text-xs font-bold text-slate-950 shadow-md shadow-finora-500/25 hover:bg-finora-600 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-finora-500 py-2.5 text-xs font-bold text-on-brand shadow-md hover:bg-finora-600 disabled:opacity-50"
             >
               <Upload className="h-4 w-4" />
               <span>{uploading ? 'Yuklanmoqda...' : 'Serverga yuklash'}</span>
